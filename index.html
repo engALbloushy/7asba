@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cS+1LdsNqhdEymT+jKOGitEfQAA0F4LeL8Vc5NeOvq0=' 'sha256-KtqX/dTFKmFgreZMXrrvEQiJc00NWi+lgOmhRPZuPjQ='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://qoqvdrognjlxbnlidono.supabase.co; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-J/gb9fR85am5wR55eccvCTz23kekNAfGdZDdFAsnsU8=' 'sha256-KtqX/dTFKmFgreZMXrrvEQiJc00NWi+lgOmhRPZuPjQ='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://qoqvdrognjlxbnlidono.supabase.co; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#8E1D24">
@@ -360,7 +360,7 @@ const TYPES = [
   {id:'norm',  en:'Normal Hand',         ar:'هاند عادي',       win:-60,  none:200,  mult:2,  foul:300,  eid:50},
   {id:'joker', en:'Joker',               ar:'هاند جوكري',      win:-120, none:400,  mult:4,  foul:600,  eid:100},
   {id:'dbl',   en:'Double Joker',        ar:'دبل جوكري',       win:-240, none:800,  mult:8,  foul:1200, eid:200},
-  {id:'dblc',  en:'Double Joker Colored',ar:'دبل جوكري ملوّن', win:-480, none:1600, mult:32, foul:4800, eid:400},
+  {id:'dblc',  en:'Double Joker Colored',ar:'دبل جوكري ملوّن', win:-480, none:1600, mult:16, foul:4800, eid:400},
 ];
 const T = Object.fromEntries(TYPES.map(t=>[t.id,t]));
 T.color = T.joker; T.zat = T.dbl; // older saved rounds
