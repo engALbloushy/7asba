@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7V+JHg1dbQaxxhD/o1py9lLqa5eFhVLv6seeLYUAvkE=' 'sha256-KtqX/dTFKmFgreZMXrrvEQiJc00NWi+lgOmhRPZuPjQ='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xUlG32lEhR6qMv7GAK5awBWdYPkgbALpX5CC3RBj2Kg=' 'sha256-KtqX/dTFKmFgreZMXrrvEQiJc00NWi+lgOmhRPZuPjQ='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://qoqvdrognjlxbnlidono.supabase.co; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#8E1D24">
@@ -459,6 +459,8 @@ const LRI='\u2066', PDI='\u2069';   // keep the sign on the left in Arabic (RTL)
 const fmt = n => LRI+(n<0 ? '−'+Math.abs(n) : (n>0?'+':'')+n)+PDI;
 const fmtT = n => LRI+(n<0 ? '−'+Math.abs(n) : String(n))+PDI;
 
+Object.assign(STR.en,{acct:'Account', aSignIn:'Sign in with Google', aHint:'Optional. Keeps your games safe and in sync on all your phones.', aSignedIn:'Signed in as {n}', aSignOut:'Sign out', aSyncing:'Syncing…', aSynced:'Synced {t}', aJustNow:'just now', aOfflineSt:'Offline. Will sync when you’re back online.', aErr:'Couldn’t sync. Will try again.', aWelcome:'Signed in. Welcome, {n}', aFail:'Sign-in didn’t finish. Please try again.', aOffline:'You’re offline. Connect to the internet to sign in.', aOut:'Signed out. Your games stay on this phone.', aExpired:'Please sign in again to keep syncing.', aPrivacy:'Privacy policy'});
+Object.assign(STR.ar,{acct:'الحساب', aSignIn:'تسجيل الدخول بحساب Google', aHint:'اختياري. يحفظ ألعابك ويزامنها على كل أجهزتك.', aSignedIn:'مسجّل باسم {n}', aSignOut:'تسجيل الخروج', aSyncing:'جارٍ المزامنة…', aSynced:'تمت المزامنة {t}', aJustNow:'الآن', aOfflineSt:'غير متصل. ستتم المزامنة عند عودة الإنترنت.', aErr:'تعذّرت المزامنة. ستتم المحاولة مجددًا.', aWelcome:'تم تسجيل الدخول. أهلًا {n}', aFail:'لم يكتمل تسجيل الدخول. حاول مرة أخرى.', aOffline:'أنت غير متصل. اتصل بالإنترنت لتسجيل الدخول.', aOut:'تم تسجيل الخروج. ألعابك باقية على هذا الجهاز.', aExpired:'سجّل الدخول مرة أخرى لمواصلة المزامنة.', aPrivacy:'سياسة الخصوصية'});
 /* prefs */
 let P = {lang:'en', theme:null};
 try{ const v=JSON.parse(localStorage.getItem(PKEY));   // only accept known values
@@ -494,7 +496,7 @@ function sample(){
 }
 /* ---- Saved-data validation: anything read from storage is checked and rebuilt from known-good values.
    Bad entries are dropped; if the game can't be rebuilt, the raw text is kept under "<key>-corrupt" and a fresh game starts. */
-const ID_RE=/^[a-z0-9]{1,16}$/;
+const ID_RE=/^[a-z0-9]{1,16}$/, GID_RE=/^[a-z0-9]{1,32}$/;
 const cleanName = n => String(n ?? '').replace(/[\u0000-\u001f\u007f<>]/g,'').trim().slice(0,18);
 const intIn = (v,min,max) => { const n=Number(v); return Number.isInteger(n)&&n>=min&&n<=max ? n : null; };
 function readStore(key, clean){
@@ -518,10 +520,10 @@ function cleanHand(v){
       entries[pl.id] = st==='down' ? {s:'down',c:intIn(e.c,0,999)??0} : {s:st}; }
     history.push({id:r.id,type:r.type,winner:r.winner,entries,eid:(ok(r.eid)&&r.eid!==r.winner)?r.eid:null});
   }
-  return {sample:v.sample===true, rounds:9, players, history};
+  return {gid:GID_RE.test(v.gid||'')?v.gid:undefined, ts:(Number.isFinite(v.ts)&&v.ts>0)?v.ts:0, sample:v.sample===true, rounds:9, players, history};
 }
 function load(){ return readStore(KEY, cleanHand); }
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function save(){ touched('hand'); try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 
 function pointsFor(round, pid){
   const t = T[round.type];
@@ -747,6 +749,7 @@ function settingsHTML(){
           <button class="press" data-a="lang" data-v="ar" aria-pressed="${P.lang==='ar'}" lang="ar">العربية</button>
         </div></div>
     </div>
+    ${accountHTML()}
     ${VIEW==='trix' ? trixSettingsHTML() : VIEW==='home' ? '' : `<div class="set-sec"><h4>${L('game')}</h4>
       <div class="hint">${L('gameInfo',{p:S.players.length})}</div>
       <button class="btn primary press" data-a="new" style="justify-self:start">${L('newGame')}</button></div>
@@ -808,6 +811,8 @@ document.addEventListener('click', ev=>{
     case 'drawer': F.drawer=!F.drawer; break;
     case 'settings': showSettings=true; F.picking=null; break;
     case 'setclose': showSettings=false; break;
+    case 'asignin': signIn(); return;
+    case 'asignout': signOut(); return;
     case 'theme': P.theme=v; savePrefs(); break;
     case 'lang': P.lang=v; savePrefs(); break;
     case 'undo': return VIEW==='trix' ? tDoUndo() : doUndo();
@@ -875,7 +880,7 @@ function startGame(){
   const names = setup.names.slice(0,setup.count).map((n,i)=>cleanName(n)||L('playerN',{n:i+1}));
   const lower = names.map(n=>n.toLowerCase());
   if(new Set(lower).size!==lower.length){ formErr=L('errNames'); return render(); }
-  snap('l_new',0); toast(L('tNew'),true);
+  snap('l_new',0); toast(L('tNew'),true); archiveCurrent('hand');
   S = {rounds:9, players:names.map(name=>({id:uid(),name})), history:[]};
   setup=null; F=freshForm(); save(); render();
 }
@@ -945,10 +950,10 @@ function cleanTrix(v){
     if(cs.includes('trix')){ const o=Array.isArray(D.trix)?[...new Set(D.trix.filter(ok))]:[]; if(o.length!==4) continue; nd.trix=o; }
     deals.push({id:d.id,k:d.k,owner:d.owner,cs,d:nd});
   }
-  return {sample:v.sample===true, mode:v.mode==='partners'?'partners':'solo', complex:v.complex===true, players, deals};
+  return {gid:GID_RE.test(v.gid||'')?v.gid:undefined, ts:(Number.isFinite(v.ts)&&v.ts>0)?v.ts:0, sample:v.sample===true, mode:v.mode==='partners'?'partners':'solo', complex:v.complex===true, players, deals};
 }
 function tLoad(){ return readStore(TKEY, cleanTrix); }
-function tSave(){ try{ localStorage.setItem(TKEY, JSON.stringify(TS)); }catch(e){} }
+function tSave(){ touched('trix'); try{ localStorage.setItem(TKEY, JSON.stringify(TS)); }catch(e){} }
 let TS = tLoad() || tSample();
 let TF = tFresh(), TSET=null, tConfirm=null;
 const tundo=[];
@@ -1182,7 +1187,7 @@ function trixAction(a, v, el, ev){
     case 'xstart': {
       const names=TSET.names.map((n,i)=>cleanName(n)||L('seat',{n:i+1})); const low=names.map(n=>n.toLowerCase());
       if(new Set(low).size!==4){ tErr=L('errNames'); break; }
-      tSnap('l_tnew',0); toast(L('tNew'),true);
+      tSnap('l_tnew',0); toast(L('tNew'),true); archiveCurrent('trix');
       TS={mode:TSET.mode, complex:TSET.complex, players:names.map(name=>({id:uid(),name})), deals:[]};
       TSET=null; TF=tFresh(); tSave(); break; }
     default: return;
@@ -1211,6 +1216,202 @@ window.__back = () => {
   if(F.editing){ F=freshForm(); render(); return true; }
   return false;
 };
+/* =================== ACCOUNT + SYNC (Supabase) ===================
+   Optional Google sign-in. Games always save on the phone first; when signed in they are also
+   uploaded and pulled back. Each game has a gid + ts (last change, ms). Newest change wins.
+   One "current" game per kind (hand / trix); older ones are kept in the archive (for history/stats).
+   Everything read from the server goes through cleanHand / cleanTrix like local saves. */
+const SB_URL='https://qoqvdrognjlxbnlidono.supabase.co', SB_KEY='sb_publishable_k6KxOGGJuCbSSeSEt486ng_7A374j-q';
+const AKEY='hasba-auth-v1', VKEY='hasba-pkce-v1', ARKEY='hasba-archive-v1', DKEY='hasba-dirty-v1';
+const IS_APP = location.protocol==='file:';
+const REDIRECT = IS_APP ? 'com.handscore.app://auth' : location.origin+location.pathname;
+const lsGet = k => { try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } };
+const lsSet = (k,v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
+const lsDel = k => { try{ localStorage.removeItem(k); }catch(e){} };
+const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const newGid = () => (uid()+uid()+uid()).replace(/[^a-z0-9]/g,'').slice(0,20) || 'g'+Date.now().toString(36);
+
+function cleanSession(v){
+  if(!v||typeof v!=='object'||typeof v.at!=='string'||typeof v.rt!=='string'||!Number.isFinite(v.exp)) return null;
+  const u=v.user; if(!u||typeof u!=='object'||typeof u.id!=='string'||!/^[0-9a-f-]{36}$/i.test(u.id)) return null;
+  return {at:v.at, rt:v.rt, exp:v.exp, user:{id:u.id, email:String(u.email||'').slice(0,120), name:cleanName(u.name)}};
+}
+function sessionFrom(r){
+  const u=r&&r.user||{}, m=u.user_metadata||{};
+  return cleanSession({at:r&&r.access_token, rt:r&&r.refresh_token,
+    exp: Number.isFinite(r&&r.expires_at) ? r.expires_at*1000 : Date.now()+((r&&r.expires_in)||3600)*1000,
+    user:{id:u.id, email:u.email, name:m.full_name||m.name||''}});
+}
+let AUTH = cleanSession(lsGet(AKEY));
+let SY = {state:'idle', at:0};          // idle | syncing | ok | offline | error
+let refreshing = null;
+
+async function sbFetch(path, opt={}, auth=true){
+  const headers = {apikey:SB_KEY, ...(opt.headers||{})};
+  if(auth){ const t=await accessToken(); if(!t){ const e=new Error('auth'); e.auth=true; throw e; } headers.Authorization='Bearer '+t; }
+  const r = await fetch(SB_URL+path, {...opt, headers, cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer'});
+  const txt = await r.text(); let body=null; try{ body = txt ? JSON.parse(txt) : null; }catch(e){}
+  if(!r.ok){ const e=new Error('http '+r.status); e.status=r.status; e.body=body; throw e; }
+  return body;
+}
+function setSession(s){ AUTH=s; if(s) lsSet(AKEY,s); else lsDel(AKEY); }
+async function accessToken(){
+  if(!AUTH) return null;
+  if(AUTH.exp - Date.now() > 60e3) return AUTH.at;
+  refreshing ||= (async()=>{
+    try{
+      const r = await sbFetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refresh_token:AUTH.rt})},false);
+      const s=sessionFrom(r); if(!s) throw Object.assign(new Error('bad'),{status:400}); setSession(s);
+    }catch(e){
+      if(e.status>=400 && e.status<500){ setSession(null); dirty.clear(); lsDel(DKEY); toast(L('aExpired'),false); render(); }
+      throw e;
+    }finally{ refreshing=null; }
+  })();
+  await refreshing; return AUTH && AUTH.at;
+}
+
+async function signIn(){
+  if(!navigator.onLine){ toast(L('aOffline'),false); return; }
+  try{
+    const v = b64u(crypto.getRandomValues(new Uint8Array(32)));
+    const c = b64u(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)));
+    lsSet(VKEY,{v, t:Date.now(), view:VIEW});
+    location.assign(`${SB_URL}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(REDIRECT)}&code_challenge=${c}&code_challenge_method=s256`);
+  }catch(e){ toast(L('aFail'),false); }
+}
+async function finishSignIn(code){
+  const pk=lsGet(VKEY); lsDel(VKEY);
+  if(!pk||typeof pk.v!=='string'||!Number.isFinite(pk.t)||Date.now()-pk.t>15*60e3){ toast(L('aFail'),false); return; }
+  if(pk.view==='hand'||pk.view==='trix') VIEW=pk.view;
+  try{
+    const r = await sbFetch('/auth/v1/token?grant_type=pkce',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({auth_code:code, code_verifier:pk.v})},false);
+    const s = sessionFrom(r); if(!s) throw new Error('bad session');
+    setSession(s); toast(L('aWelcome',{n:s.user.name||s.user.email}),false);
+    render(); await syncNow(true);
+  }catch(e){ toast(L('aFail'),false); }
+  render();
+}
+// Android: MainActivity calls this with the code from com.handscore.app://auth?code=…
+window.__authCallback = code => { if(typeof code==='string' && /^[A-Za-z0-9._~-]{1,512}$/.test(code)) finishSignIn(code); };
+async function signOut(){
+  const t = AUTH && AUTH.at;
+  setSession(null); dirty.clear(); lsDel(DKEY); SY={state:'idle',at:0};
+  toast(L('aOut'),false); render();
+  if(t) try{ await fetch(SB_URL+'/auth/v1/logout',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+t},credentials:'omit',referrerPolicy:'no-referrer'}); }catch(e){}
+}
+
+/* ---- games: stamping, archive, dirty queue ---- */
+const hasPlay = (kind,g) => kind==='hand' ? g.history.length>0 : g.deals.length>0;
+function stamp(g){ if(!GID_RE.test(g.gid||'')) g.gid=newGid(); g.ts=Date.now(); }
+function cleanGame(kind, g){ const c=(kind==='hand'?cleanHand:cleanTrix)(g); return c && !c.sample && GID_RE.test(c.gid||'') ? c : null; }
+let ARCH = (Array.isArray(lsGet(ARKEY)) ? lsGet(ARKEY) : []).map(a=>a&&(a.kind==='hand'||a.kind==='trix') ? {kind:a.kind, g:cleanGame(a.kind,a.g)} : null).filter(a=>a&&a.g);
+const saveArch = () => lsSet(ARKEY, ARCH);
+let dirty = new Set((Array.isArray(lsGet(DKEY))?lsGet(DKEY):[]).filter(x=>typeof x==='string'&&GID_RE.test(x)));
+let pushTimer=null;
+function markDirty(gid){ if(!AUTH) return; dirty.add(gid); lsSet(DKEY,[...dirty]); clearTimeout(pushTimer); pushTimer=setTimeout(()=>pushNow().then(okSync,failSync), 1500); }
+function touched(kind){                     // called by save()/tSave()
+  const g = kind==='hand' ? S : TS;
+  stamp(g);
+  if(ARCH.some(a=>a.g.gid===g.gid)){ ARCH=ARCH.filter(a=>a.g.gid!==g.gid); saveArch(); }   // undo brought it back
+  if(!g.sample) markDirty(g.gid);
+}
+function archiveCurrent(kind){              // called just before a new game replaces the current one
+  const g = kind==='hand' ? S : TS;
+  if(!g || g.sample || !hasPlay(kind,g)) return;
+  if(!GID_RE.test(g.gid||'')) stamp(g);
+  ARCH = [{kind, g:JSON.parse(JSON.stringify(g))}, ...ARCH.filter(a=>a.g.gid!==g.gid)].slice(0,300); saveArch();
+  markDirty(g.gid);
+}
+function trixDone(g){ const ks=[]; g.deals.forEach(d=>{ (ks[d.k] ||= new Set()); d.cs.forEach(c=>ks[d.k].add(c)); }); return ks.reduce((s,k)=>s+(k?k.size:0),0)>=20; }
+function rowFor(gid){
+  let kind, g, arch=false;
+  if(S.gid===gid && !S.sample){ kind='hand'; g=S; }
+  else if(TS.gid===gid && !TS.sample){ kind='trix'; g=TS; }
+  else { const a=ARCH.find(x=>x.g.gid===gid); if(!a) return null; kind=a.kind; g=a.g; arch=true; }
+  const done = kind==='hand' ? g.history.length>=9 : trixDone(g);
+  return {user_id:AUTH.user.id, id:gid, kind, status:done?'finished':'active', deleted:false, data:{v:1, ts:g.ts||0, arch, g}};
+}
+async function pushNow(){
+  if(!AUTH || !dirty.size) return;
+  const rows=[...dirty].map(rowFor).filter(Boolean), sent=new Map(rows.map(r=>[r.id,r.data.ts]));
+  [...dirty].forEach(gid=>{ if(!sent.has(gid)) dirty.delete(gid); });
+  if(rows.length) await sbFetch('/rest/v1/games?on_conflict=user_id,id',{method:'POST',
+    headers:{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'}, body:JSON.stringify(rows)});
+  sent.forEach((ts,gid)=>{ const r=rowFor(gid); if(!r || r.data.ts===ts) dirty.delete(gid); });
+  lsSet(DKEY,[...dirty]);
+}
+const busy = kind => kind==='hand' ? !!(setup||F.winner||F.editing||F.picking) : !!(TSET||TF.editing||TF.cs.length);
+async function pullNow(){
+  const rows = await sbFetch('/rest/v1/games?select=id,kind,data,deleted&limit=1000');
+  if(!Array.isArray(rows)) return;
+  const server = new Map();
+  for(const r of rows){
+    if(!r||typeof r.id!=='string'||!GID_RE.test(r.id)||(r.kind!=='hand'&&r.kind!=='trix')||r.deleted) continue;
+    const d=r.data; if(!d||typeof d!=='object'||!Number.isFinite(d.ts)||!d.g||typeof d.g!=='object') continue;
+    const g=cleanGame(r.kind, {...d.g, gid:r.id, ts:d.ts}); if(!g) continue;
+    server.set(r.id, {kind:r.kind, g, arch:d.arch===true});
+  }
+  let changed=false;
+  for(const kind of ['hand','trix']){
+    if(busy(kind)) continue;                       // don't swap a game out from under an open form
+    const cur = kind==='hand' ? S : TS;
+    const all = new Map();                         // gid -> {g, arch, src}
+    if(!cur.sample && GID_RE.test(cur.gid||'')) all.set(cur.gid, {g:cur, arch:false, src:'local'});
+    ARCH.filter(a=>a.kind===kind).forEach(a=>all.set(a.g.gid, {g:a.g, arch:true, src:'local'}));
+    server.forEach((s,gid)=>{ if(s.kind!==kind) return; const l=all.get(gid);
+      if(!l || s.g.ts > (l.g.ts||0)) all.set(gid, {g:s.g, arch:s.arch, src:'server'});
+      else if(s.g.ts===(l.g.ts||0) && s.arch && !l.arch) l.arch=true;          // archiving is sticky
+      else if((l.g.ts||0) > s.g.ts || l.arch!==s.arch) markDirty(gid); });
+    all.forEach((v,gid)=>{ if(!server.has(gid)) markDirty(gid); });
+    // newest non-archived game is the current one
+    let best=null; all.forEach(v=>{ if(!v.arch && (!best || (v.g.ts||0) > (best.g.ts||0))) best=v; });
+    const nextArch=[]; all.forEach((v,gid)=>{ if(v!==best && hasPlay(kind,v.g)) nextArch.push({kind, g:v.g}); if(v!==best && !v.arch) markDirty(gid); });
+    ARCH = [...ARCH.filter(a=>a.kind!==kind), ...nextArch].sort((a,b)=>(b.g.ts||0)-(a.g.ts||0)).slice(0,300);
+    if(best && (best.g!==cur)){
+      if(kind==='hand'){ S=best.g; S.rounds=9; F=freshForm(); confirmDel=null; try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+      else { TS=best.g; TF=tFresh(); tConfirm=null; try{ localStorage.setItem(TKEY, JSON.stringify(TS)); }catch(e){} }
+      changed=true;
+    }
+  }
+  saveArch();
+  if(changed) render();
+}
+const okSync = () => { SY={state:'ok',at:Date.now()}; if(showSettings) render(); };
+const failSync = e => { SY={state: (e&&e.status) ? 'error' : 'offline', at:SY.at}; if(showSettings) render(); };
+let lastSync=0;
+async function syncNow(first){
+  if(!AUTH) return;
+  if(!navigator.onLine){ failSync(null); return; }
+  if(first){ [S,TS].forEach((g,i)=>{ if(!g.sample){ if(!GID_RE.test(g.gid||'')) stamp(g); markDirty(g.gid); } }); ARCH.forEach(a=>markDirty(a.g.gid));
+    try{ localStorage.setItem(KEY, JSON.stringify(S)); localStorage.setItem(TKEY, JSON.stringify(TS)); }catch(e){} }
+  lastSync=Date.now(); SY={state:'syncing',at:SY.at}; if(showSettings) render();
+  try{ await pullNow(); clearTimeout(pushTimer); await pushNow(); okSync(); }catch(e){ failSync(e); }
+}
+function accountHTML(){
+  const pol = `<a style="color:inherit" href="https://engalbloushy.github.io/7asba/privacy.html" target="_blank" rel="noopener noreferrer">${L('aPrivacy')}</a>`;
+  if(!AUTH) return `<div class="set-sec"><h4>${L('acct')}</h4>
+    <div class="hint">${L('aHint')}</div>
+    <button class="btn primary press" data-a="asignin" style="justify-self:start">${L('aSignIn')}</button>
+    <div class="hint">${pol}</div></div>`;
+  const t = SY.at ? (Date.now()-SY.at<60e3 ? L('aJustNow') : new Date(SY.at).toLocaleTimeString(P.lang==='ar'?'ar':'en',{hour:'numeric',minute:'2-digit'})) : '';
+  const st = SY.state==='syncing' ? L('aSyncing') : SY.state==='offline' ? L('aOfflineSt') : SY.state==='error' ? L('aErr') : SY.at ? L('aSynced',{t}) : '';
+  return `<div class="set-sec"><h4>${L('acct')}</h4>
+    <div class="set-row"><span style="min-width:0;overflow-wrap:anywhere"><b>${esc(AUTH.user.name||AUTH.user.email)}</b>${AUTH.user.name&&AUTH.user.email?`<br><span class="hint">${esc(AUTH.user.email)}</span>`:''}</span>
+      <button class="btn press" data-a="asignout">${L('aSignOut')}</button></div>
+    <div class="hint" role="status">${esc(st)}</div>
+    <div class="hint">${pol}</div></div>`;
+}
+// back from Google (web / iPhone): ?code=… on our own page
+(function(){
+  if(IS_APP) return;
+  const q=new URLSearchParams(location.search), code=q.get('code'), err=q.get('error')||q.get('error_description');
+  if(code||err||location.hash.includes('error')){ try{ history.replaceState(null,'',location.pathname); }catch(e){}
+    if(code) window.__authCallback(code); else { lsDel(VKEY); setTimeout(()=>toast(L('aFail'),false),0); } }
+})();
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible' && Date.now()-lastSync>15e3) syncNow(); });
+window.addEventListener('online', ()=>syncNow());
+if(AUTH) setTimeout(()=>syncNow(), 300);
+
 render();
 })();
 </script>
