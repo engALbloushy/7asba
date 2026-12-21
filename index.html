@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xUlG32lEhR6qMv7GAK5awBWdYPkgbALpX5CC3RBj2Kg=' 'sha256-KtqX/dTFKmFgreZMXrrvEQiJc00NWi+lgOmhRPZuPjQ='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://qoqvdrognjlxbnlidono.supabase.co; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cS+1LdsNqhdEymT+jKOGitEfQAA0F4LeL8Vc5NeOvq0=' 'sha256-KtqX/dTFKmFgreZMXrrvEQiJc00NWi+lgOmhRPZuPjQ='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://qoqvdrognjlxbnlidono.supabase.co; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#8E1D24">
@@ -1293,6 +1293,7 @@ async function finishSignIn(code){
 }
 // Android: MainActivity calls this with the code from com.handscore.app://auth?code=…
 window.__authCallback = code => { if(typeof code==='string' && /^[A-Za-z0-9._~-]{1,512}$/.test(code)) finishSignIn(code); };
+window.__authFailed = () => { lsDel(VKEY); toast(L('aFail'),false); };
 async function signOut(){
   const t = AUTH && AUTH.at;
   setSession(null); dirty.clear(); lsDel(DKEY); SY={state:'idle',at:0};
