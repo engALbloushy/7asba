@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3j2BRQ77eqvq2/r9zY2RseePMzToV6ZYvlzQPIiBTfU=' 'sha256-KtqX/dTFKmFgreZMXrrvEQiJc00NWi+lgOmhRPZuPjQ='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://qoqvdrognjlxbnlidono.supabase.co; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hGNnF7MC6wIWSD7ahaec3np/ZAzo21gobIOsjly+Nho=' 'sha256-KtqX/dTFKmFgreZMXrrvEQiJc00NWi+lgOmhRPZuPjQ='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://qoqvdrognjlxbnlidono.supabase.co; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#8E1D24">
@@ -311,9 +311,9 @@ td:last-child{padding-block:2px;padding-inline-end:4px}
 .stp{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}
 .stp>div{display:flex;justify-content:space-between;align-items:center;gap:4px;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;padding:4px 4px 4px 10px;font-size:14px;font-weight:600;min-width:0}
 .stp>div>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ctl{display:flex;align-items:center;gap:2px;flex:none}
-.ctl button{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--sunk);border:1px solid var(--line-strong);font-size:20px;font-weight:600;padding:0;line-height:1}
-.ctl b{min-width:26px;text-align:center;font:600 17px var(--f-num)}
+.tctl{display:flex;align-items:center;gap:2px;flex:none}
+.tctl button{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--sunk);border:1px solid var(--line-strong);font-size:20px;font-weight:600;padding:0;line-height:1}
+.tctl b{min-width:26px;text-align:center;font:600 17px var(--f-num)}
 .chk{font-size:13px;font-weight:600;color:var(--muted)}
 .chk.ok{color:var(--win)}
 .chk.bad{color:var(--red)}
@@ -1102,7 +1102,7 @@ function tFormHTML(ks,cur){
       </div></div>`).join('')}</div>`; }
   // counters
   const counter=(cid,title,sub)=>{ const o=f.d[cid], n=sum(o);
-    return `<div class="tsec"><h4>${title} <span>${sub}</span></h4><div class="stp">${P4.map(p=>`<div><span>${esc(p.name)}</span><span class="ctl">
+    return `<div class="tsec"><h4>${title} <span>${sub}</span></h4><div class="stp">${P4.map(p=>`<div><span>${esc(p.name)}</span><span class="tctl">
       <button class="press" data-a="xstep" data-c="${cid}" data-p="${p.id}" data-v="-1" aria-label="−">−</button><b>${o[p.id]||0}</b>
       <button class="press" data-a="xstep" data-c="${cid}" data-p="${p.id}" data-v="1" aria-label="+" ${n>=13?'disabled':''}>+</button></span></div>`).join('')}</div>
       <span class="chk ${n===13?'ok':''}">${n===13?'✓ ':''}${L('ofN',{a:n,b:13})}</span></div>`; };
