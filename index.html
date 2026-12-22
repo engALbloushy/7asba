@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-J/gb9fR85am5wR55eccvCTz23kekNAfGdZDdFAsnsU8=' 'sha256-KtqX/dTFKmFgreZMXrrvEQiJc00NWi+lgOmhRPZuPjQ='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://qoqvdrognjlxbnlidono.supabase.co; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yA4h5Cu0UP7TK0z6ejpkQMzoQHBos5NabLsYHP+H5AE=' 'sha256-KtqX/dTFKmFgreZMXrrvEQiJc00NWi+lgOmhRPZuPjQ='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://qoqvdrognjlxbnlidono.supabase.co; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#8E1D24">
@@ -29,7 +29,7 @@ html,body{overscroll-behavior-y:none}
 @font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-mono-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-</style>
+.chip.rchip{flex-direction:row;gap:2px;padding-inline-end:2px}.chip.rchip button{border:0;background:none;min-width:36px;min-height:36px;border-radius:999px;font-size:20px;line-height:1;color:var(--muted);display:inline-grid;place-items:center}.chip.rchip button:hover{color:var(--red)}</style>
 </head><body>
 <title>Hand Scorekeeper</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -459,8 +459,8 @@ const LRI='\u2066', PDI='\u2069';   // keep the sign on the left in Arabic (RTL)
 const fmt = n => LRI+(n<0 ? '−'+Math.abs(n) : (n>0?'+':'')+n)+PDI;
 const fmtT = n => LRI+(n<0 ? '−'+Math.abs(n) : String(n))+PDI;
 
-Object.assign(STR.en,{acct:'Account', aSignIn:'Sign in with Google', aHint:'Optional. Keeps your games safe and in sync on all your phones.', aSignedIn:'Signed in as {n}', aSignOut:'Sign out', aSyncing:'Syncing…', aSynced:'Synced {t}', aJustNow:'just now', aOfflineSt:'Offline. Will sync when you’re back online.', aErr:'Couldn’t sync. Will try again.', aWelcome:'Signed in. Welcome, {n}', aFail:'Sign-in didn’t finish. Please try again.', aOffline:'You’re offline. Connect to the internet to sign in.', aOut:'Signed out. Your games stay on this phone.', aExpired:'Please sign in again to keep syncing.', aPrivacy:'Privacy policy'});
-Object.assign(STR.ar,{acct:'الحساب', aSignIn:'تسجيل الدخول بحساب Google', aHint:'اختياري. يحفظ ألعابك ويزامنها على كل أجهزتك.', aSignedIn:'مسجّل باسم {n}', aSignOut:'تسجيل الخروج', aSyncing:'جارٍ المزامنة…', aSynced:'تمت المزامنة {t}', aJustNow:'الآن', aOfflineSt:'غير متصل. ستتم المزامنة عند عودة الإنترنت.', aErr:'تعذّرت المزامنة. ستتم المحاولة مجددًا.', aWelcome:'تم تسجيل الدخول. أهلًا {n}', aFail:'لم يكتمل تسجيل الدخول. حاول مرة أخرى.', aOffline:'أنت غير متصل. اتصل بالإنترنت لتسجيل الدخول.', aOut:'تم تسجيل الخروج. ألعابك باقية على هذا الجهاز.', aExpired:'سجّل الدخول مرة أخرى لمواصلة المزامنة.', aPrivacy:'سياسة الخصوصية'});
+Object.assign(STR.en,{rSaved:'Saved players', rHint:'Names you use in games are saved here. Tap × to remove one.', rNone:'Names you use in games will be saved here automatically.', rFull:'All seats are filled.', rAllUsed:'All saved players are already in this game.', rRemove:'Remove {n}', rRemoved:'Removed {n}', acct:'Account', aSignIn:'Sign in with Google', aHint:'Optional. Keeps your games safe and in sync on all your phones.', aSignedIn:'Signed in as {n}', aSignOut:'Sign out', aSyncing:'Syncing…', aSynced:'Synced {t}', aJustNow:'just now', aOfflineSt:'Offline. Will sync when you’re back online.', aErr:'Couldn’t sync. Will try again.', aWelcome:'Signed in. Welcome, {n}', aFail:'Sign-in didn’t finish. Please try again.', aOffline:'You’re offline. Connect to the internet to sign in.', aOut:'Signed out. Your games stay on this phone.', aExpired:'Please sign in again to keep syncing.', aPrivacy:'Privacy policy'});
+Object.assign(STR.ar,{rSaved:'اللاعبون المحفوظون', rHint:'تُحفظ هنا الأسماء التي تستخدمها في الألعاب. اضغط × لحذف اسم.', rNone:'ستُحفظ هنا تلقائيًا الأسماء التي تستخدمها في الألعاب.', rFull:'كل المقاعد ممتلئة.', rAllUsed:'كل اللاعبين المحفوظين موجودون في هذه اللعبة.', rRemove:'حذف {n}', rRemoved:'تم حذف {n}', acct:'الحساب', aSignIn:'تسجيل الدخول بحساب Google', aHint:'اختياري. يحفظ ألعابك ويزامنها على كل أجهزتك.', aSignedIn:'مسجّل باسم {n}', aSignOut:'تسجيل الخروج', aSyncing:'جارٍ المزامنة…', aSynced:'تمت المزامنة {t}', aJustNow:'الآن', aOfflineSt:'غير متصل. ستتم المزامنة عند عودة الإنترنت.', aErr:'تعذّرت المزامنة. ستتم المحاولة مجددًا.', aWelcome:'تم تسجيل الدخول. أهلًا {n}', aFail:'لم يكتمل تسجيل الدخول. حاول مرة أخرى.', aOffline:'أنت غير متصل. اتصل بالإنترنت لتسجيل الدخول.', aOut:'تم تسجيل الخروج. ألعابك باقية على هذا الجهاز.', aExpired:'سجّل الدخول مرة أخرى لمواصلة المزامنة.', aPrivacy:'سياسة الخصوصية'});
 /* prefs */
 let P = {lang:'en', theme:null};
 try{ const v=JSON.parse(localStorage.getItem(PKEY));   // only accept known values
@@ -749,6 +749,7 @@ function settingsHTML(){
           <button class="press" data-a="lang" data-v="ar" aria-pressed="${P.lang==='ar'}" lang="ar">العربية</button>
         </div></div>
     </div>
+    ${rosterSettingsHTML()}
     ${accountHTML()}
     ${VIEW==='trix' ? trixSettingsHTML() : VIEW==='home' ? '' : `<div class="set-sec"><h4>${L('game')}</h4>
       <div class="hint">${L('gameInfo',{p:S.players.length})}</div>
@@ -788,7 +789,8 @@ function setupHTML(){
     <div class="field"><span class="lab">${L('players')}</span><div class="pgrid" style="grid-template-columns:repeat(3,1fr)">
       ${[3,4,5].map(k=>`<button class="chip press" data-a="scount" data-v="${k}" aria-pressed="${s.count===k}">${L('nPlayers',{n:k})}</button>`).join('')}</div></div>
     <div class="field"><span class="lab">${L('names')}</span><div class="names">
-      ${s.names.slice(0,s.count).map((nm,i)=>`<input id="name-${i}" data-name="${i}" value="${esc(nm)}" placeholder="${L('playerN',{n:i+1})}" maxlength="18" autocomplete="off">`).join('')}</div></div>
+      ${s.names.slice(0,s.count).map((nm,i)=>`<input id="name-${i}" data-name="${i}" value="${esc(nm)}" placeholder="${L('playerN',{n:i+1})}" maxlength="18" autocomplete="off" list="roster-dl">`).join('')}</div></div>
+    ${rosterPicker(s.names.slice(0,s.count))}
     <div class="hint">${L('nineRounds')}</div>
     ${formErr?`<div class="err-msg">${esc(formErr)}</div>`:''}
     <div class="setup-actions"><span class="hint">${L('replaces')}</span>
@@ -811,6 +813,8 @@ document.addEventListener('click', ev=>{
     case 'drawer': F.drawer=!F.drawer; break;
     case 'settings': showSettings=true; F.picking=null; break;
     case 'setclose': showSettings=false; break;
+    case 'rpick': pickPlayer(v); break;
+    case 'rdel': removePlayer(v); break;
     case 'asignin': signIn(); return;
     case 'asignout': signOut(); return;
     case 'theme': P.theme=v; savePrefs(); break;
@@ -880,7 +884,7 @@ function startGame(){
   const names = setup.names.slice(0,setup.count).map((n,i)=>cleanName(n)||L('playerN',{n:i+1}));
   const lower = names.map(n=>n.toLowerCase());
   if(new Set(lower).size!==lower.length){ formErr=L('errNames'); return render(); }
-  snap('l_new',0); toast(L('tNew'),true); archiveCurrent('hand');
+  snap('l_new',0); toast(L('tNew'),true); archiveCurrent('hand'); rememberNames(names);
   S = {rounds:9, players:names.map(name=>({id:uid(),name})), history:[]};
   setup=null; F=freshForm(); save(); render();
 }
@@ -1128,7 +1132,8 @@ function tSetupHTML(){
       ${['solo','partners'].map(m=>`<button class="chip press" data-a="xmode" data-v="${m}" aria-pressed="${s.mode===m}">${L(m)}</button>`).join('')}</div>
       ${s.mode==='partners'?`<div class="hint">${L('partnersHint')}</div>`:''}</div>
     <div class="field"><span class="lab">${L('names')}</span><div class="names">
-      ${s.names.map((nm,i)=>`<input id="tname-${i}" data-tname="${i}" value="${esc(nm)}" placeholder="${L('seat',{n:i+1})}${s.mode==='partners'?` · ${L('teamN',{n:i%2+1})}`:''}" maxlength="18" autocomplete="off">`).join('')}</div></div>
+      ${s.names.map((nm,i)=>`<input id="tname-${i}" data-tname="${i}" value="${esc(nm)}" placeholder="${L('seat',{n:i+1})}${s.mode==='partners'?` · ${L('teamN',{n:i%2+1})}`:''}" maxlength="18" autocomplete="off" list="roster-dl">`).join('')}</div></div>
+    ${rosterPicker(s.names)}
     <div class="tgl"><span><b>${L('complex')}</b><small>${L('complexHint')}</small></span><button class="sw press" data-a="xcomplex" aria-pressed="${s.complex}" aria-label="${L('complex')}"><i></i></button></div>
     <div class="hint">${L('tGameInfo')}</div>
     ${tErr?`<div class="err-msg">${esc(tErr)}</div>`:''}
@@ -1187,7 +1192,7 @@ function trixAction(a, v, el, ev){
     case 'xstart': {
       const names=TSET.names.map((n,i)=>cleanName(n)||L('seat',{n:i+1})); const low=names.map(n=>n.toLowerCase());
       if(new Set(low).size!==4){ tErr=L('errNames'); break; }
-      tSnap('l_tnew',0); toast(L('tNew'),true); archiveCurrent('trix');
+      tSnap('l_tnew',0); toast(L('tNew'),true); archiveCurrent('trix'); rememberNames(names);
       TS={mode:TSET.mode, complex:TSET.complex, players:names.map(name=>({id:uid(),name})), deals:[]};
       TSET=null; TF=tFresh(); tSave(); break; }
     default: return;
@@ -1263,7 +1268,7 @@ async function accessToken(){
       const r = await sbFetch('/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({refresh_token:AUTH.rt})},false);
       const s=sessionFrom(r); if(!s) throw Object.assign(new Error('bad'),{status:400}); setSession(s);
     }catch(e){
-      if(e.status>=400 && e.status<500){ setSession(null); dirty.clear(); lsDel(DKEY); toast(L('aExpired'),false); render(); }
+      if(e.status>=400 && e.status<500){ setSession(null); dirty.clear(); lsDel(DKEY); pdirty.clear(); lsDel(PDKEY); toast(L('aExpired'),false); render(); }
       throw e;
     }finally{ refreshing=null; }
   })();
@@ -1296,7 +1301,7 @@ window.__authCallback = code => { if(typeof code==='string' && /^[A-Za-z0-9._~-]
 window.__authFailed = () => { lsDel(VKEY); toast(L('aFail'),false); };
 async function signOut(){
   const t = AUTH && AUTH.at;
-  setSession(null); dirty.clear(); lsDel(DKEY); SY={state:'idle',at:0};
+  setSession(null); dirty.clear(); lsDel(DKEY); pdirty.clear(); lsDel(PDKEY); SY={state:'idle',at:0};
   toast(L('aOut'),false); render();
   if(t) try{ await fetch(SB_URL+'/auth/v1/logout',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+t},credentials:'omit',referrerPolicy:'no-referrer'}); }catch(e){}
 }
@@ -1333,7 +1338,11 @@ function rowFor(gid){
   return {user_id:AUTH.user.id, id:gid, kind, status:done?'finished':'active', deleted:false, data:{v:1, ts:g.ts||0, arch, g}};
 }
 async function pushNow(){
-  if(!AUTH || !dirty.size) return;
+  if(!AUTH) return;
+  if(dirty.size) await pushGames();
+  await pushPlayers();
+}
+async function pushGames(){
   const rows=[...dirty].map(rowFor).filter(Boolean), sent=new Map(rows.map(r=>[r.id,r.data.ts]));
   [...dirty].forEach(gid=>{ if(!sent.has(gid)) dirty.delete(gid); });
   if(rows.length) await sbFetch('/rest/v1/games?on_conflict=user_id,id',{method:'POST',
@@ -1343,6 +1352,7 @@ async function pushNow(){
 }
 const busy = kind => kind==='hand' ? !!(setup||F.winner||F.editing||F.picking) : !!(TSET||TF.editing||TF.cs.length);
 async function pullNow(){
+  await pullPlayers();
   const rows = await sbFetch('/rest/v1/games?select=id,kind,data,deleted&limit=1000');
   if(!Array.isArray(rows)) return;
   const server = new Map();
@@ -1383,7 +1393,7 @@ let lastSync=0;
 async function syncNow(first){
   if(!AUTH) return;
   if(!navigator.onLine){ failSync(null); return; }
-  if(first){ [S,TS].forEach((g,i)=>{ if(!g.sample){ if(!GID_RE.test(g.gid||'')) stamp(g); markDirty(g.gid); } }); ARCH.forEach(a=>markDirty(a.g.gid));
+  if(first){ [S,TS].forEach((g,i)=>{ if(!g.sample){ if(!GID_RE.test(g.gid||'')) stamp(g); markDirty(g.gid); } }); ARCH.forEach(a=>markDirty(a.g.gid)); ROSTER.forEach(p=>markPDirty(p.id));
     try{ localStorage.setItem(KEY, JSON.stringify(S)); localStorage.setItem(TKEY, JSON.stringify(TS)); }catch(e){} }
   lastSync=Date.now(); SY={state:'syncing',at:SY.at}; if(showSettings) render();
   try{ await pullNow(); clearTimeout(pushTimer); await pushNow(); okSync(); }catch(e){ failSync(e); }
@@ -1412,6 +1422,98 @@ function accountHTML(){
 document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible' && Date.now()-lastSync>15e3) syncNow(); });
 window.addEventListener('online', ()=>syncNow());
 if(AUTH) setTimeout(()=>syncNow(), 300);
+
+/* =================== SAVED PLAYERS ===================
+   Every real name used to start a game is remembered (most recent first). New-game screens show them as
+   chips (tap = fill the next empty seat) and as typing suggestions (<datalist>). Settings lists them with
+   a remove button. Synced to public.players when signed in; removal is a tombstone (deleted=true). */
+const RKEY='hasba-players-v1', PDKEY='hasba-pdirty-v1';
+const isDefaultName = n => { const l=n.toLowerCase();
+  for(const lang of ['en','ar']) for(let i=1;i<=5;i++){ const T=STR[lang];
+    if(l===T.playerN.replace('{n}',i).toLowerCase() || l===T.seat.replace('{n}',i).toLowerCase()) return true; }
+  return false; };
+function cleanRoster(v){
+  if(!Array.isArray(v)) return [];
+  const seen=new Set(), out=[];
+  for(const p of v.slice(0,500)){
+    if(!p||typeof p!=='object'||typeof p.id!=='string'||!GID_RE.test(p.id)||seen.has(p.id)) continue;
+    const name=cleanName(p.name); if(!name) continue;
+    seen.add(p.id); out.push({id:p.id, name, last:Number.isFinite(p.last)?p.last:0, del:p.del===true});
+  }
+  return out;
+}
+let ROSTER = cleanRoster(lsGet(RKEY));
+let pdirty = new Set((Array.isArray(lsGet(PDKEY))?lsGet(PDKEY):[]).filter(x=>typeof x==='string'&&GID_RE.test(x)));
+const saveRoster = () => lsSet(RKEY, ROSTER);
+const rosterLive = () => ROSTER.filter(p=>!p.del).sort((a,b)=>b.last-a.last);
+function markPDirty(id){ if(!AUTH) return; pdirty.add(id); lsSet(PDKEY,[...pdirty]); clearTimeout(pushTimer); pushTimer=setTimeout(()=>pushNow().then(okSync,failSync),1500); }
+function rememberNames(names){
+  const now=Date.now();
+  names.forEach((name,i)=>{
+    if(!name || isDefaultName(name)) return;
+    const l=name.toLowerCase();
+    let p = ROSTER.find(x=>!x.del && x.name.toLowerCase()===l) || ROSTER.find(x=>x.name.toLowerCase()===l);
+    if(p){ p.name=name; p.del=false; p.last=now+i; }       // +i keeps the seat order among equals
+    else { p={id:newGid(), name, last:now+i, del:false}; ROSTER.push(p); }
+    markPDirty(p.id);
+  });
+  saveRoster();
+}
+function removePlayer(id){
+  const p=ROSTER.find(x=>x.id===id); if(!p||p.del) return;
+  p.del=true; p.last=Date.now(); saveRoster(); markPDirty(id); toast(L('rRemoved',{n:p.name}),false);
+}
+function pickPlayer(id){
+  const p=ROSTER.find(x=>x.id===id&&!x.del); if(!p) return;
+  const arr = setup ? setup.names : TSET ? TSET.names : null; if(!arr) return;
+  const n = setup ? setup.count : 4;
+  const i = arr.slice(0,n).findIndex(x=>!String(x||'').trim());
+  if(i<0){ toast(L('rFull'),false); return; }
+  arr[i]=p.name; formErr=''; tErr='';
+}
+// chips under the name boxes + the suggestion list the inputs point at
+function rosterPicker(used){
+  const taken=new Set(used.map(n=>String(n||'').trim().toLowerCase()).filter(Boolean));
+  const all=rosterLive(), free=all.filter(p=>!taken.has(p.name.toLowerCase())).slice(0,15);
+  const dl=`<datalist id="roster-dl">${all.map(p=>`<option value="${esc(p.name)}"></option>`).join('')}</datalist>`;
+  if(!all.length) return dl;
+  return dl+`<div class="field"><span class="lab">${L('rSaved')}</span>
+    ${free.length?`<div class="chips">${free.map(p=>`<button class="chip press" data-a="rpick" data-v="${esc(p.id)}">${esc(p.name)}</button>`).join('')}</div>`
+      :`<div class="hint">${L('rAllUsed')}</div>`}</div>`;
+}
+function rosterSettingsHTML(){
+  const all=rosterLive();
+  return `<div class="set-sec"><h4>${L('rSaved')}</h4>
+    ${all.length?`<div class="chips">${all.map(p=>`<span class="chip rchip">${esc(p.name)}<button class="press" data-a="rdel" data-v="${esc(p.id)}" aria-label="${esc(L('rRemove',{n:p.name}))}">×</button></span>`).join('')}</div>
+      <div class="hint">${L('rHint')}</div>`:`<div class="hint">${L('rNone')}</div>`}</div>`;
+}
+async function pushPlayers(){
+  if(!AUTH||!pdirty.size) return;
+  const ids=[...pdirty], rows=ids.map(id=>ROSTER.find(p=>p.id===id)).filter(Boolean)
+    .map(p=>({user_id:AUTH.user.id, id:p.id, name:p.name, deleted:p.del}));
+  const sent=new Map(rows.map(r=>[r.id, ROSTER.find(p=>p.id===r.id).last]));
+  ids.forEach(id=>{ if(!sent.has(id)) pdirty.delete(id); });
+  if(rows.length) await sbFetch('/rest/v1/players?on_conflict=user_id,id',{method:'POST',
+    headers:{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'}, body:JSON.stringify(rows)});
+  sent.forEach((last,id)=>{ const p=ROSTER.find(x=>x.id===id); if(!p||p.last===last) pdirty.delete(id); });
+  lsSet(PDKEY,[...pdirty]);
+}
+async function pullPlayers(){
+  const rows=await sbFetch('/rest/v1/players?select=id,name,deleted,updated_at&limit=1000');
+  if(!Array.isArray(rows)) return;
+  for(const r of rows){
+    if(!r||typeof r.id!=='string'||!GID_RE.test(r.id)) continue;
+    const name=cleanName(r.name); if(!name) continue;
+    const t=Date.parse(r.updated_at)||0, p=ROSTER.find(x=>x.id===r.id);
+    if(!p) ROSTER.push({id:r.id, name, last:t, del:r.deleted===true});
+    else if(!pdirty.has(r.id)){ p.name=name; p.del=r.deleted===true; p.last=Math.max(p.last,t); }
+  }
+  ROSTER.forEach(p=>{ if(!rows.some(r=>r&&r.id===p.id)) markPDirty(p.id); });
+  // same name saved twice (e.g. added on two phones before syncing): keep the newer one
+  const byName=new Map();
+  rosterLive().forEach(p=>{ const k=p.name.toLowerCase(); if(byName.has(k)){ p.del=true; markPDirty(p.id); } else byName.set(k,p); });
+  ROSTER=ROSTER.slice(-500); saveRoster();
+}
 
 render();
 })();
