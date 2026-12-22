@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hGNnF7MC6wIWSD7ahaec3np/ZAzo21gobIOsjly+Nho=' 'sha256-KtqX/dTFKmFgreZMXrrvEQiJc00NWi+lgOmhRPZuPjQ='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://qoqvdrognjlxbnlidono.supabase.co; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fzONJ9je0FZOp00EGnNgDITtkYTt61IglUZr2+nSU8s=' 'sha256-KtqX/dTFKmFgreZMXrrvEQiJc00NWi+lgOmhRPZuPjQ='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://qoqvdrognjlxbnlidono.supabase.co; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#8E1D24">
@@ -459,8 +459,8 @@ const LRI='\u2066', PDI='\u2069';   // keep the sign on the left in Arabic (RTL)
 const fmt = n => LRI+(n<0 ? '−'+Math.abs(n) : (n>0?'+':'')+n)+PDI;
 const fmtT = n => LRI+(n<0 ? '−'+Math.abs(n) : String(n))+PDI;
 
-Object.assign(STR.en,{lvTitle:'Live game', lvIntro:'Share a link so friends can watch the scores update live. They don’t need the app or an account.', lvStart:'Share live game', lvOn:'Live now', lvShare:'Share link', lvStop:'Stop sharing', lvLink:'Live game link', lvHint:'Friends can scan the code or open the link. Sharing stops when the game ends.', lvPending:'Waiting to upload the latest scores…', lvNeedSign:'Sign in with Google to share a game live.', lvSample:'Start a real game to share it live.', lvOver:'This game is over. Start a new one to share it live.', lvStopped:'Stopped sharing. The link shows the final scores for 24 hours.', lvCopied:'Link copied', lvShareTitle:'Watch our game live on Hasba', lvQrLabel:'QR code for the live game link', lvBar:'Live: friends can watch. Tap to manage.', lvWatch:'Live game', lvWatching:'Live · updated {t}', lvEnded:'Game over · final scores', lvReconnect:'reconnecting…', lvLoading:'Loading the live game…', lvGone:'This live game has ended, or the link is wrong.', lvOffline:'Can’t reach the live game. Check your internet.', lvBack:'Open my games', hsTitle:'History & stats', hsCard:'History & stats', hsOpen:'Open', hsCardSub:'{n} finished games', hsCardNone:'Past games and leaderboards', hsBoard:'Leaderboard', hsPlayer:'Player', hsRate:'Win rate', hsWins:'Wins', hsBest:'Best', hsWorst:'Worst', hsSpecial:'Special finishes', hsTrixSpecial:'Trix & King', hsTrix1:'1st in Trix', hsKing:'King taken', hsHistory:'Past games', hsInProg:'In progress', hsWon:'Won by {n}', hsNone:'No games yet. Games you play will show up here.', hsNoFinished:'Finish a game to see the leaderboard.', hsOnly:'Finished games only', hsAll:'‹ All games', hsTotal:'Total', hsView:'View only', hsCurrent:'Current game', rSaved:'Saved players', rHint:'Names you use in games are saved here. Tap × to remove one.', rNone:'Names you use in games will be saved here automatically.', rFull:'All seats are filled.', rAllUsed:'All saved players are already in this game.', rRemove:'Remove {n}', rRemoved:'Removed {n}', acct:'Account', aSignIn:'Sign in with Google', aHint:'Optional. Keeps your games safe and in sync on all your phones.', aSignedIn:'Signed in as {n}', aSignOut:'Sign out', aSyncing:'Syncing…', aSynced:'Synced {t}', aJustNow:'just now', aOfflineSt:'Offline. Will sync when you’re back online.', aErr:'Couldn’t sync. Will try again.', aWelcome:'Signed in. Welcome, {n}', aFail:'Sign-in didn’t finish. Please try again.', aOffline:'You’re offline. Connect to the internet to sign in.', aOut:'Signed out. Your games stay on this phone.', aExpired:'Please sign in again to keep syncing.', aPrivacy:'Privacy policy'});
-Object.assign(STR.ar,{lvTitle:'اللعبة المباشرة', lvIntro:'شارك رابطًا ليتابع أصدقاؤك النتائج مباشرة، بدون تطبيق أو حساب.', lvStart:'مشاركة اللعبة مباشرة', lvOn:'مباشر الآن', lvShare:'مشاركة الرابط', lvStop:'إيقاف المشاركة', lvLink:'رابط اللعبة المباشرة', lvHint:'يمكن لأصدقائك مسح الرمز أو فتح الرابط. تتوقف المشاركة عند انتهاء اللعبة.', lvPending:'بانتظار رفع آخر النتائج…', lvNeedSign:'سجّل الدخول بحساب Google لمشاركة اللعبة مباشرة.', lvSample:'ابدأ لعبة حقيقية لمشاركتها مباشرة.', lvOver:'انتهت هذه اللعبة. ابدأ لعبة جديدة لمشاركتها.', lvStopped:'تم إيقاف المشاركة. الرابط يعرض النتائج النهائية لمدة ٢٤ ساعة.', lvCopied:'تم نسخ الرابط', lvShareTitle:'تابع لعبتنا مباشرة على حسبه', lvQrLabel:'رمز QR لرابط اللعبة المباشرة', lvBar:'مباشر: أصدقاؤك يتابعون. اضغط للإدارة.', lvWatch:'لعبة مباشرة', lvWatching:'مباشر · آخر تحديث {t}', lvEnded:'انتهت اللعبة · النتائج النهائية', lvReconnect:'جارٍ إعادة الاتصال…', lvLoading:'جارٍ تحميل اللعبة المباشرة…', lvGone:'انتهت هذه اللعبة المباشرة أو الرابط غير صحيح.', lvOffline:'تعذّر الوصول إلى اللعبة المباشرة. تحقق من الإنترنت.', lvBack:'فتح ألعابي', hsTitle:'السجل والإحصائيات', hsCard:'السجل والإحصائيات', hsOpen:'فتح', hsCardSub:'{n} ألعاب منتهية', hsCardNone:'الألعاب السابقة ولوحة الصدارة', hsBoard:'لوحة الصدارة', hsPlayer:'اللاعب', hsRate:'نسبة الفوز', hsWins:'الفوز', hsBest:'الأفضل', hsWorst:'الأسوأ', hsSpecial:'أنواع التخليص', hsTrixSpecial:'التركس والشيخ', hsTrix1:'الأول في التركس', hsKing:'أخذ الشيخ', hsHistory:'الألعاب السابقة', hsInProg:'جارية', hsWon:'الفائز: {n}', hsNone:'لا توجد ألعاب بعد. ستظهر هنا الألعاب التي تلعبها.', hsNoFinished:'أنهِ لعبة لتظهر لوحة الصدارة.', hsOnly:'الألعاب المنتهية فقط', hsAll:'› كل الألعاب', hsTotal:'المجموع', hsView:'للعرض فقط', hsCurrent:'اللعبة الحالية', rSaved:'اللاعبون المحفوظون', rHint:'تُحفظ هنا الأسماء التي تستخدمها في الألعاب. اضغط × لحذف اسم.', rNone:'ستُحفظ هنا تلقائيًا الأسماء التي تستخدمها في الألعاب.', rFull:'كل المقاعد ممتلئة.', rAllUsed:'كل اللاعبين المحفوظين موجودون في هذه اللعبة.', rRemove:'حذف {n}', rRemoved:'تم حذف {n}', acct:'الحساب', aSignIn:'تسجيل الدخول بحساب Google', aHint:'اختياري. يحفظ ألعابك ويزامنها على كل أجهزتك.', aSignedIn:'مسجّل باسم {n}', aSignOut:'تسجيل الخروج', aSyncing:'جارٍ المزامنة…', aSynced:'تمت المزامنة {t}', aJustNow:'الآن', aOfflineSt:'غير متصل. ستتم المزامنة عند عودة الإنترنت.', aErr:'تعذّرت المزامنة. ستتم المحاولة مجددًا.', aWelcome:'تم تسجيل الدخول. أهلًا {n}', aFail:'لم يكتمل تسجيل الدخول. حاول مرة أخرى.', aOffline:'أنت غير متصل. اتصل بالإنترنت لتسجيل الدخول.', aOut:'تم تسجيل الخروج. ألعابك باقية على هذا الجهاز.', aExpired:'سجّل الدخول مرة أخرى لمواصلة المزامنة.', aPrivacy:'سياسة الخصوصية'});
+Object.assign(STR.en,{hsDelete:'Delete this game', hsDelConfirm:'Tap again to delete', hsDeleted:'Game deleted', hsClear:'Clear {g} history', hsClearConfirm:'Tap again to delete all past {g} games', hsCleared:'History cleared', hsContinue:'Continue this game', hsContinued:'Game reopened. Your previous game moved to History.', hsGoGame:'Go to game', hsClearHint:'Your current game is kept.', lvTitle:'Live game', lvIntro:'Share a link so friends can watch the scores update live. They don’t need the app or an account.', lvStart:'Share live game', lvOn:'Live now', lvShare:'Share link', lvStop:'Stop sharing', lvLink:'Live game link', lvHint:'Friends can scan the code or open the link. Sharing stops when the game ends.', lvPending:'Waiting to upload the latest scores…', lvNeedSign:'Sign in with Google to share a game live.', lvSample:'Start a real game to share it live.', lvOver:'This game is over. Start a new one to share it live.', lvStopped:'Stopped sharing. The link shows the final scores for 24 hours.', lvCopied:'Link copied', lvShareTitle:'Watch our game live on Hasba', lvQrLabel:'QR code for the live game link', lvBar:'Live: friends can watch. Tap to manage.', lvWatch:'Live game', lvWatching:'Live · updated {t}', lvEnded:'Game over · final scores', lvReconnect:'reconnecting…', lvLoading:'Loading the live game…', lvGone:'This live game has ended, or the link is wrong.', lvOffline:'Can’t reach the live game. Check your internet.', lvBack:'Open my games', hsTitle:'History & stats', hsCard:'History & stats', hsOpen:'Open', hsCardSub:'{n} finished games', hsCardNone:'Past games and leaderboards', hsBoard:'Leaderboard', hsPlayer:'Player', hsRate:'Win rate', hsWins:'Wins', hsBest:'Best', hsWorst:'Worst', hsSpecial:'Special finishes', hsTrixSpecial:'Trix & King', hsTrix1:'1st in Trix', hsKing:'King taken', hsHistory:'Past games', hsInProg:'In progress', hsWon:'Won by {n}', hsNone:'No games yet. Games you play will show up here.', hsNoFinished:'Finish a game to see the leaderboard.', hsOnly:'Finished games only', hsAll:'‹ All games', hsTotal:'Total', hsView:'View only', hsCurrent:'Current game', rSaved:'Saved players', rHint:'Names you use in games are saved here. Tap × to remove one.', rNone:'Names you use in games will be saved here automatically.', rFull:'All seats are filled.', rAllUsed:'All saved players are already in this game.', rRemove:'Remove {n}', rRemoved:'Removed {n}', acct:'Account', aSignIn:'Sign in with Google', aHint:'Optional. Keeps your games safe and in sync on all your phones.', aSignedIn:'Signed in as {n}', aSignOut:'Sign out', aSyncing:'Syncing…', aSynced:'Synced {t}', aJustNow:'just now', aOfflineSt:'Offline. Will sync when you’re back online.', aErr:'Couldn’t sync. Will try again.', aWelcome:'Signed in. Welcome, {n}', aFail:'Sign-in didn’t finish. Please try again.', aOffline:'You’re offline. Connect to the internet to sign in.', aOut:'Signed out. Your games stay on this phone.', aExpired:'Please sign in again to keep syncing.', aPrivacy:'Privacy policy'});
+Object.assign(STR.ar,{hsDelete:'حذف هذه اللعبة', hsDelConfirm:'اضغط مرة أخرى للحذف', hsDeleted:'تم حذف اللعبة', hsClear:'مسح سجل {g}', hsClearConfirm:'اضغط مرة أخرى لحذف كل ألعاب {g} السابقة', hsCleared:'تم مسح السجل', hsContinue:'متابعة هذه اللعبة', hsContinued:'أُعيد فتح اللعبة، ونُقلت لعبتك السابقة إلى السجل.', hsGoGame:'الذهاب إلى اللعبة', hsClearHint:'لعبتك الحالية تبقى كما هي.', lvTitle:'اللعبة المباشرة', lvIntro:'شارك رابطًا ليتابع أصدقاؤك النتائج مباشرة، بدون تطبيق أو حساب.', lvStart:'مشاركة اللعبة مباشرة', lvOn:'مباشر الآن', lvShare:'مشاركة الرابط', lvStop:'إيقاف المشاركة', lvLink:'رابط اللعبة المباشرة', lvHint:'يمكن لأصدقائك مسح الرمز أو فتح الرابط. تتوقف المشاركة عند انتهاء اللعبة.', lvPending:'بانتظار رفع آخر النتائج…', lvNeedSign:'سجّل الدخول بحساب Google لمشاركة اللعبة مباشرة.', lvSample:'ابدأ لعبة حقيقية لمشاركتها مباشرة.', lvOver:'انتهت هذه اللعبة. ابدأ لعبة جديدة لمشاركتها.', lvStopped:'تم إيقاف المشاركة. الرابط يعرض النتائج النهائية لمدة ٢٤ ساعة.', lvCopied:'تم نسخ الرابط', lvShareTitle:'تابع لعبتنا مباشرة على حسبه', lvQrLabel:'رمز QR لرابط اللعبة المباشرة', lvBar:'مباشر: أصدقاؤك يتابعون. اضغط للإدارة.', lvWatch:'لعبة مباشرة', lvWatching:'مباشر · آخر تحديث {t}', lvEnded:'انتهت اللعبة · النتائج النهائية', lvReconnect:'جارٍ إعادة الاتصال…', lvLoading:'جارٍ تحميل اللعبة المباشرة…', lvGone:'انتهت هذه اللعبة المباشرة أو الرابط غير صحيح.', lvOffline:'تعذّر الوصول إلى اللعبة المباشرة. تحقق من الإنترنت.', lvBack:'فتح ألعابي', hsTitle:'السجل والإحصائيات', hsCard:'السجل والإحصائيات', hsOpen:'فتح', hsCardSub:'{n} ألعاب منتهية', hsCardNone:'الألعاب السابقة ولوحة الصدارة', hsBoard:'لوحة الصدارة', hsPlayer:'اللاعب', hsRate:'نسبة الفوز', hsWins:'الفوز', hsBest:'الأفضل', hsWorst:'الأسوأ', hsSpecial:'أنواع التخليص', hsTrixSpecial:'التركس والشيخ', hsTrix1:'الأول في التركس', hsKing:'أخذ الشيخ', hsHistory:'الألعاب السابقة', hsInProg:'جارية', hsWon:'الفائز: {n}', hsNone:'لا توجد ألعاب بعد. ستظهر هنا الألعاب التي تلعبها.', hsNoFinished:'أنهِ لعبة لتظهر لوحة الصدارة.', hsOnly:'الألعاب المنتهية فقط', hsAll:'› كل الألعاب', hsTotal:'المجموع', hsView:'للعرض فقط', hsCurrent:'اللعبة الحالية', rSaved:'اللاعبون المحفوظون', rHint:'تُحفظ هنا الأسماء التي تستخدمها في الألعاب. اضغط × لحذف اسم.', rNone:'ستُحفظ هنا تلقائيًا الأسماء التي تستخدمها في الألعاب.', rFull:'كل المقاعد ممتلئة.', rAllUsed:'كل اللاعبين المحفوظين موجودون في هذه اللعبة.', rRemove:'حذف {n}', rRemoved:'تم حذف {n}', acct:'الحساب', aSignIn:'تسجيل الدخول بحساب Google', aHint:'اختياري. يحفظ ألعابك ويزامنها على كل أجهزتك.', aSignedIn:'مسجّل باسم {n}', aSignOut:'تسجيل الخروج', aSyncing:'جارٍ المزامنة…', aSynced:'تمت المزامنة {t}', aJustNow:'الآن', aOfflineSt:'غير متصل. ستتم المزامنة عند عودة الإنترنت.', aErr:'تعذّرت المزامنة. ستتم المحاولة مجددًا.', aWelcome:'تم تسجيل الدخول. أهلًا {n}', aFail:'لم يكتمل تسجيل الدخول. حاول مرة أخرى.', aOffline:'أنت غير متصل. اتصل بالإنترنت لتسجيل الدخول.', aOut:'تم تسجيل الخروج. ألعابك باقية على هذا الجهاز.', aExpired:'سجّل الدخول مرة أخرى لمواصلة المزامنة.', aPrivacy:'سياسة الخصوصية'});
 /* prefs */
 let P = {lang:'en', theme:null};
 try{ const v=JSON.parse(localStorage.getItem(PKEY));   // only accept known values
@@ -808,6 +808,7 @@ document.addEventListener('click', ev=>{
   const el = ev.target.closest('[data-a]'); if(!el) return;
   const a = el.dataset.a, v = el.dataset.v;
   if(VIEW==='live' && !LIVE_OK.has(a)) return;
+  if(a!=='hsdel' && a!=='hsclear') hsConfirm=null;
   formErr = '';
   if(a==='home'){ if(VIEW==='live') leaveLive(); VIEW='home'; showSettings=false; F.picking=null; render(); window.scrollTo(0,0); return; }
   if(a==='open'){ VIEW=v; statsGame=null; showSettings=false; render(); window.scrollTo(0,0); return; }
@@ -826,6 +827,9 @@ document.addEventListener('click', ev=>{
     case 'hskind': statsKind = v==='trix'?'trix':'hand'; statsGame=null; break;
     case 'hsopen': statsGame=v; window.scrollTo(0,0); break;
     case 'hsback': statsGame=null; break;
+    case 'hscont': continueGame(statsKind, v); break;
+    case 'hsdel': deletePast(v); break;
+    case 'hsclear': clearPast(statsKind); break;
     case 'rdel': removePlayer(v); break;
     case 'asignin': signIn(); return;
     case 'asignout': signOut(); return;
@@ -1361,26 +1365,38 @@ async function pushNow(){
   if(dirty.size) await pushGames();
   await pushPlayers();
 }
+// deleted games: a tombstone row (deleted=true) so other phones drop their copy too
+const TOKEY='hasba-tombs-v1';
+let TOMBS=(()=>{ const v=lsGet(TOKEY), o={}; if(v&&typeof v==='object') for(const k in v){ const t=v[k]; if(GID_RE.test(k)&&t&&(t.kind==='hand'||t.kind==='trix')) o[k]={kind:t.kind, ts:Number(t.ts)||0}; } return o; })();
+const saveTombs = () => lsSet(TOKEY, TOMBS);
+const tombRow = gid => { const t=TOMBS[gid]; return t ? {user_id:AUTH.user.id, id:gid, kind:t.kind, status:'finished', deleted:true, data:{v:1, ts:t.ts, arch:true}} : null; };
+function deleteArchived(gids){
+  const now=Date.now(), set=new Set(gids);
+  ARCH=ARCH.filter(a=>{ if(set.has(a.g.gid)){ TOMBS[a.g.gid]={kind:a.kind, ts:now}; return false; } return true; });
+  saveArch(); saveTombs(); gids.forEach(g=>markDirty(g));
+}
 async function pushGames(){
-  const rows=[...dirty].map(rowFor).filter(Boolean), sent=new Map(rows.map(r=>[r.id,r.data.ts]));
+  const rows=[...dirty].map(gid=>rowFor(gid)||tombRow(gid)).filter(Boolean), sent=new Map(rows.map(r=>[r.id,r.data.ts]));
   [...dirty].forEach(gid=>{ if(!sent.has(gid)) dirty.delete(gid); });
   if(rows.length) await sbFetch('/rest/v1/games?on_conflict=user_id,id',{method:'POST',
     headers:{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'}, body:JSON.stringify(rows)});
-  sent.forEach((ts,gid)=>{ const r=rowFor(gid); if(!r || r.data.ts===ts) dirty.delete(gid); });
-  lsSet(DKEY,[...dirty]);
+  sent.forEach((ts,gid)=>{ const r=rowFor(gid); if(!r || r.data.ts===ts) dirty.delete(gid); if(!r && TOMBS[gid]) delete TOMBS[gid]; });
+  lsSet(DKEY,[...dirty]); saveTombs();
 }
 const busy = kind => kind==='hand' ? !!(setup||F.winner||F.editing||F.picking) : !!(TSET||TF.editing||TF.cs.length);
 async function pullNow(){
   await pullPlayers();
   const rows = await sbFetch('/rest/v1/games?select=id,kind,data,deleted&limit=1000');
   if(!Array.isArray(rows)) return;
-  const server = new Map();
+  const server = new Map(), gone = new Set();
   for(const r of rows){
-    if(!r||typeof r.id!=='string'||!GID_RE.test(r.id)||(r.kind!=='hand'&&r.kind!=='trix')||r.deleted) continue;
+    if(!r||typeof r.id!=='string'||!GID_RE.test(r.id)||(r.kind!=='hand'&&r.kind!=='trix')) continue;
+    if(r.deleted){ gone.add(r.id); continue; }
     const d=r.data; if(!d||typeof d!=='object'||!Number.isFinite(d.ts)||!d.g||typeof d.g!=='object') continue;
     const g=cleanGame(r.kind, {...d.g, gid:r.id, ts:d.ts}); if(!g) continue;
     server.set(r.id, {kind:r.kind, g, arch:d.arch===true});
   }
+  if(gone.size){ ARCH=ARCH.filter(a=>!gone.has(a.g.gid)); }   // deleted on another phone
   let changed=false;
   for(const kind of ['hand','trix']){
     if(busy(kind)) continue;                       // don't swap a game out from under an open form
@@ -1412,7 +1428,7 @@ let lastSync=0;
 async function syncNow(first){
   if(!AUTH) return;
   if(!navigator.onLine){ failSync(null); return; }
-  if(first){ [S,TS].forEach((g,i)=>{ if(!g.sample){ if(!GID_RE.test(g.gid||'')) stamp(g); markDirty(g.gid); } }); ARCH.forEach(a=>markDirty(a.g.gid)); ROSTER.forEach(p=>markPDirty(p.id));
+  if(first){ [S,TS].forEach((g,i)=>{ if(!g.sample){ if(!GID_RE.test(g.gid||'')) stamp(g); markDirty(g.gid); } }); ARCH.forEach(a=>markDirty(a.g.gid)); Object.keys(TOMBS).forEach(markDirty); ROSTER.forEach(p=>markPDirty(p.id));
     try{ localStorage.setItem(KEY, JSON.stringify(S)); localStorage.setItem(TKEY, JSON.stringify(TS)); }catch(e){} }
   lastSync=Date.now(); SY={state:'syncing',at:SY.at}; if(showSettings) render();
   try{ await pullNow(); clearTimeout(pushTimer); await pushNow(); okSync(); }catch(e){ failSync(e); }
@@ -1539,7 +1555,24 @@ async function pullPlayers(){
    VIEW='stats'. Built from the archive (ARCH) plus the current games. Players are matched by name
    (case-insensitive). Leaderboard and best/worst count finished games only; special finishes count every round.
    Past games open read-only (statsGame = gid). */
-let statsKind='hand', statsGame=null;
+let statsKind='hand', statsGame=null, hsConfirm=null;
+function continueGame(kind,gid){
+  const a=ARCH.find(x=>x.kind===kind&&x.g.gid===gid); if(!a) return;
+  archiveCurrent(kind);                                  // the current game (if played) moves to History, live sharing stops
+  ARCH=ARCH.filter(x=>x.g.gid!==gid); saveArch();
+  const g=JSON.parse(JSON.stringify(a.g));
+  if(kind==='hand'){ S=g; S.rounds=9; F=freshForm(); setup=null; confirmDel=null; undo.length=0; save(); }
+  else { TS=g; TF=tFresh(); TSET=null; tConfirm=null; tundo.length=0; tSave(); }
+  statsGame=null; VIEW=kind; window.scrollTo(0,0); toast(L('hsContinued'),false);
+}
+function deletePast(gid){
+  if(hsConfirm!=='del:'+gid){ hsConfirm='del:'+gid; return; }
+  hsConfirm=null; deleteArchived([gid]); statsGame=null; toast(L('hsDeleted'),false);
+}
+function clearPast(kind){
+  if(hsConfirm!=='clear'){ hsConfirm='clear'; return; }
+  hsConfirm=null; deleteArchived(ARCH.filter(a=>a.kind===kind).map(a=>a.g.gid)); toast(L('hsCleared'),false);
+}
 const nkey = n => String(n||'').trim().toLowerCase();
 function gamesOf(kind){
   const cur = kind==='hand' ? S : TS, out=new Map();
@@ -1614,14 +1647,19 @@ function renderStats(){
         const who = done ? L('hsWon',{n:esc(res.winners.map(p=>p.name).join(' & '))}) : L('hsInProg');
         return `<button class="hsrow press" data-a="hsopen" data-v="${esc(g.gid||'cur')}">
           <span><b>${esc(g.players.map(p=>p.name).join(' · '))}</b><span class="hint">${esc(gDate(g))}${current?` · ${L('hsCurrent')}`:''}</span></span>
-          <span class="hswho${done?' won':''}">${who}</span></button>`; }).join('')}</div></section>`;
+          <span class="hswho${done?' won':''}">${who}</span></button>`; }).join('')}</div>
+      ${st.games.some(x=>!x.current)?`<button class="btn press${hsConfirm==='clear'?' danger':''}" data-a="hsclear" style="justify-self:start;color:var(--red)">${hsConfirm==='clear'?L('hsClearConfirm',{g:L(statsKind==='hand'?'gHand':'gTrix')}):L('hsClear',{g:L(statsKind==='hand'?'gHand':'gTrix')})}</button>
+      <div class="hint">${L('hsClearHint')}</div>`:''}</section>`;
   }
   document.getElementById('app').innerHTML = html;
   document.getElementById('sheet').innerHTML = sheetHTML();
 }
 const tName2 = k => { const t=T[k]; return t ? (P.lang==='ar'?t.ar:t.en) : k; };
-function statsGameHTML(kind, {g}){
-  const res=gameResult(kind,g), done=gameDone(kind,g);
+function statsGameHTML(kind, {g, current}){
+  const res=gameResult(kind,g), done=gameDone(kind,g), id=esc(g.gid||'cur');
+  const acts = current ? `<button class="btn primary press" data-a="open" data-v="${kind}">${L('hsGoGame')}</button>`
+    : `${done?'':`<button class="btn primary press" data-a="hscont" data-v="${id}">${L('hsContinue')}</button>`}
+       <button class="btn press" data-a="hsdel" data-v="${id}" style="color:var(--red)">${hsConfirm==='del:'+g.gid?L('hsDelConfirm'):L('hsDelete')}</button>`;
   const head=`<tr><th>#</th>${g.players.map(p=>`<th>${esc(p.name)}</th>`).join('')}</tr>`;
   let body='';
   if(kind==='hand') body=g.history.map((r,i)=>{ const w=g.players.find(p=>p.id===r.winner);
@@ -1631,7 +1669,8 @@ function statsGameHTML(kind, {g}){
   const foot=`<tr><th>${L('hsTotal')}</th>${g.players.map(p=>`<th class="num${res.winners.includes(p)&&done?' won':''}">${fmtT(res.tot[p.id])}</th>`).join('')}</tr>`;
   return `<button class="btn press" data-a="hsback" style="justify-self:start">${L('hsAll')}</button>
     <section><div class="sec-h"><h2>${esc(gDate(g))||L('hsHistory')}</h2><span class="hint">${done?L('hsWon',{n:esc(res.winners.map(p=>p.name).join(' & '))}):L('hsInProg')} · ${L('hsView')}</span></div>
-    <div class="tbl-wrap"><table class="hstbl" style="min-width:0"><thead>${head}</thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table></div></section>`;
+    <div class="tbl-wrap"><table class="hstbl" style="min-width:0"><thead>${head}</thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table></div>
+    <div class="chips">${acts}</div></section>`;
 }
 
 /* qrcode-generator 1.4.4 by Kazuhiko Arase, MIT license (github.com/kazuhikoarase/qrcode-generator) */
