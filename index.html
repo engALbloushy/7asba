@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yA4h5Cu0UP7TK0z6ejpkQMzoQHBos5NabLsYHP+H5AE=' 'sha256-KtqX/dTFKmFgreZMXrrvEQiJc00NWi+lgOmhRPZuPjQ='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://qoqvdrognjlxbnlidono.supabase.co; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xKxGt+ZP8tS+n2WXvZ6g4BPgXNrM2ebNprqjkmXJDwU=' 'sha256-KtqX/dTFKmFgreZMXrrvEQiJc00NWi+lgOmhRPZuPjQ='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://qoqvdrognjlxbnlidono.supabase.co; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#8E1D24">
@@ -29,7 +29,7 @@ html,body{overscroll-behavior-y:none}
 @font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-mono-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-.chip.rchip{flex-direction:row;gap:2px;padding-inline-end:2px}.chip.rchip button{border:0;background:none;min-width:36px;min-height:36px;border-radius:999px;font-size:20px;line-height:1;color:var(--muted);display:inline-grid;place-items:center}.chip.rchip button:hover{color:var(--red)}</style>
+.tbl-wrap table.hstbl th,.tbl-wrap table.hstbl td{padding:10px 6px;text-align:center}.tbl-wrap table.hstbl .nm{text-align:start;white-space:normal;padding-inline-start:12px}.tbl-wrap table.hstbl td.rl{min-width:96px;max-width:140px;font-size:14px}.tbl-wrap table.hstbl .rl .hint{display:block}.hsrow{display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;min-height:var(--tap);width:100%;box-shadow:var(--shadow);color:inherit}.hsrow>span:first-child{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}.hswho{font-size:14px;color:var(--muted);text-align:end;flex:none;max-width:45%}.hswho.won,th.won{color:var(--win);font-weight:700}.chip.rchip{flex-direction:row;gap:2px;padding-inline-end:2px}.chip.rchip button{border:0;background:none;min-width:36px;min-height:36px;border-radius:999px;font-size:20px;line-height:1;color:var(--muted);display:inline-grid;place-items:center}.chip.rchip button:hover{color:var(--red)}</style>
 </head><body>
 <title>Hand Scorekeeper</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -459,8 +459,8 @@ const LRI='\u2066', PDI='\u2069';   // keep the sign on the left in Arabic (RTL)
 const fmt = n => LRI+(n<0 ? '−'+Math.abs(n) : (n>0?'+':'')+n)+PDI;
 const fmtT = n => LRI+(n<0 ? '−'+Math.abs(n) : String(n))+PDI;
 
-Object.assign(STR.en,{rSaved:'Saved players', rHint:'Names you use in games are saved here. Tap × to remove one.', rNone:'Names you use in games will be saved here automatically.', rFull:'All seats are filled.', rAllUsed:'All saved players are already in this game.', rRemove:'Remove {n}', rRemoved:'Removed {n}', acct:'Account', aSignIn:'Sign in with Google', aHint:'Optional. Keeps your games safe and in sync on all your phones.', aSignedIn:'Signed in as {n}', aSignOut:'Sign out', aSyncing:'Syncing…', aSynced:'Synced {t}', aJustNow:'just now', aOfflineSt:'Offline. Will sync when you’re back online.', aErr:'Couldn’t sync. Will try again.', aWelcome:'Signed in. Welcome, {n}', aFail:'Sign-in didn’t finish. Please try again.', aOffline:'You’re offline. Connect to the internet to sign in.', aOut:'Signed out. Your games stay on this phone.', aExpired:'Please sign in again to keep syncing.', aPrivacy:'Privacy policy'});
-Object.assign(STR.ar,{rSaved:'اللاعبون المحفوظون', rHint:'تُحفظ هنا الأسماء التي تستخدمها في الألعاب. اضغط × لحذف اسم.', rNone:'ستُحفظ هنا تلقائيًا الأسماء التي تستخدمها في الألعاب.', rFull:'كل المقاعد ممتلئة.', rAllUsed:'كل اللاعبين المحفوظين موجودون في هذه اللعبة.', rRemove:'حذف {n}', rRemoved:'تم حذف {n}', acct:'الحساب', aSignIn:'تسجيل الدخول بحساب Google', aHint:'اختياري. يحفظ ألعابك ويزامنها على كل أجهزتك.', aSignedIn:'مسجّل باسم {n}', aSignOut:'تسجيل الخروج', aSyncing:'جارٍ المزامنة…', aSynced:'تمت المزامنة {t}', aJustNow:'الآن', aOfflineSt:'غير متصل. ستتم المزامنة عند عودة الإنترنت.', aErr:'تعذّرت المزامنة. ستتم المحاولة مجددًا.', aWelcome:'تم تسجيل الدخول. أهلًا {n}', aFail:'لم يكتمل تسجيل الدخول. حاول مرة أخرى.', aOffline:'أنت غير متصل. اتصل بالإنترنت لتسجيل الدخول.', aOut:'تم تسجيل الخروج. ألعابك باقية على هذا الجهاز.', aExpired:'سجّل الدخول مرة أخرى لمواصلة المزامنة.', aPrivacy:'سياسة الخصوصية'});
+Object.assign(STR.en,{hsTitle:'History & stats', hsCard:'History & stats', hsOpen:'Open', hsCardSub:'{n} finished games', hsCardNone:'Past games and leaderboards', hsBoard:'Leaderboard', hsPlayer:'Player', hsRate:'Win rate', hsWins:'Wins', hsBest:'Best', hsWorst:'Worst', hsSpecial:'Special finishes', hsTrixSpecial:'Trix & King', hsTrix1:'1st in Trix', hsKing:'King taken', hsHistory:'Past games', hsInProg:'In progress', hsWon:'Won by {n}', hsNone:'No games yet. Games you play will show up here.', hsNoFinished:'Finish a game to see the leaderboard.', hsOnly:'Finished games only', hsAll:'‹ All games', hsTotal:'Total', hsView:'View only', hsCurrent:'Current game', rSaved:'Saved players', rHint:'Names you use in games are saved here. Tap × to remove one.', rNone:'Names you use in games will be saved here automatically.', rFull:'All seats are filled.', rAllUsed:'All saved players are already in this game.', rRemove:'Remove {n}', rRemoved:'Removed {n}', acct:'Account', aSignIn:'Sign in with Google', aHint:'Optional. Keeps your games safe and in sync on all your phones.', aSignedIn:'Signed in as {n}', aSignOut:'Sign out', aSyncing:'Syncing…', aSynced:'Synced {t}', aJustNow:'just now', aOfflineSt:'Offline. Will sync when you’re back online.', aErr:'Couldn’t sync. Will try again.', aWelcome:'Signed in. Welcome, {n}', aFail:'Sign-in didn’t finish. Please try again.', aOffline:'You’re offline. Connect to the internet to sign in.', aOut:'Signed out. Your games stay on this phone.', aExpired:'Please sign in again to keep syncing.', aPrivacy:'Privacy policy'});
+Object.assign(STR.ar,{hsTitle:'السجل والإحصائيات', hsCard:'السجل والإحصائيات', hsOpen:'فتح', hsCardSub:'{n} ألعاب منتهية', hsCardNone:'الألعاب السابقة ولوحة الصدارة', hsBoard:'لوحة الصدارة', hsPlayer:'اللاعب', hsRate:'نسبة الفوز', hsWins:'الفوز', hsBest:'الأفضل', hsWorst:'الأسوأ', hsSpecial:'أنواع التخليص', hsTrixSpecial:'التركس والشيخ', hsTrix1:'الأول في التركس', hsKing:'أخذ الشيخ', hsHistory:'الألعاب السابقة', hsInProg:'جارية', hsWon:'الفائز: {n}', hsNone:'لا توجد ألعاب بعد. ستظهر هنا الألعاب التي تلعبها.', hsNoFinished:'أنهِ لعبة لتظهر لوحة الصدارة.', hsOnly:'الألعاب المنتهية فقط', hsAll:'› كل الألعاب', hsTotal:'المجموع', hsView:'للعرض فقط', hsCurrent:'اللعبة الحالية', rSaved:'اللاعبون المحفوظون', rHint:'تُحفظ هنا الأسماء التي تستخدمها في الألعاب. اضغط × لحذف اسم.', rNone:'ستُحفظ هنا تلقائيًا الأسماء التي تستخدمها في الألعاب.', rFull:'كل المقاعد ممتلئة.', rAllUsed:'كل اللاعبين المحفوظين موجودون في هذه اللعبة.', rRemove:'حذف {n}', rRemoved:'تم حذف {n}', acct:'الحساب', aSignIn:'تسجيل الدخول بحساب Google', aHint:'اختياري. يحفظ ألعابك ويزامنها على كل أجهزتك.', aSignedIn:'مسجّل باسم {n}', aSignOut:'تسجيل الخروج', aSyncing:'جارٍ المزامنة…', aSynced:'تمت المزامنة {t}', aJustNow:'الآن', aOfflineSt:'غير متصل. ستتم المزامنة عند عودة الإنترنت.', aErr:'تعذّرت المزامنة. ستتم المحاولة مجددًا.', aWelcome:'تم تسجيل الدخول. أهلًا {n}', aFail:'لم يكتمل تسجيل الدخول. حاول مرة أخرى.', aOffline:'أنت غير متصل. اتصل بالإنترنت لتسجيل الدخول.', aOut:'تم تسجيل الخروج. ألعابك باقية على هذا الجهاز.', aExpired:'سجّل الدخول مرة أخرى لمواصلة المزامنة.', aPrivacy:'سياسة الخصوصية'});
 /* prefs */
 let P = {lang:'en', theme:null};
 try{ const v=JSON.parse(localStorage.getItem(PKEY));   // only accept known values
@@ -568,6 +568,7 @@ function render(){
   const back=document.getElementById('back'); back.hidden = VIEW==='home'; back.setAttribute('aria-label',L('home')); back.title=L('home');
   if(VIEW==='home') return renderHome();
   if(VIEW==='trix') return renderTrix();
+  if(VIEW==='stats') return renderStats();
   renderHand();
 }
 function renderHand(){
@@ -751,7 +752,7 @@ function settingsHTML(){
     </div>
     ${rosterSettingsHTML()}
     ${accountHTML()}
-    ${VIEW==='trix' ? trixSettingsHTML() : VIEW==='home' ? '' : `<div class="set-sec"><h4>${L('game')}</h4>
+    ${VIEW==='trix' ? trixSettingsHTML() : VIEW!=='hand' ? '' : `<div class="set-sec"><h4>${L('game')}</h4>
       <div class="hint">${L('gameInfo',{p:S.players.length})}</div>
       <button class="btn primary press" data-a="new" style="justify-self:start">${L('newGame')}</button></div>
     <div class="set-sec"><h4>${L('scoringRef')}</h4>
@@ -804,7 +805,7 @@ document.addEventListener('click', ev=>{
   const a = el.dataset.a, v = el.dataset.v;
   formErr = '';
   if(a==='home'){ VIEW='home'; showSettings=false; F.picking=null; render(); window.scrollTo(0,0); return; }
-  if(a==='open'){ VIEW=v; showSettings=false; render(); window.scrollTo(0,0); return; }
+  if(a==='open'){ VIEW=v; statsGame=null; showSettings=false; render(); window.scrollTo(0,0); return; }
   if(a[0]==='x'){ return trixAction(a, v, el, ev); }
   switch(a){
     case 'pick': F.picking = v; render(); document.querySelector('.ptype')?.focus(); return;
@@ -814,6 +815,9 @@ document.addEventListener('click', ev=>{
     case 'settings': showSettings=true; F.picking=null; break;
     case 'setclose': showSettings=false; break;
     case 'rpick': pickPlayer(v); break;
+    case 'hskind': statsKind = v==='trix'?'trix':'hand'; statsGame=null; break;
+    case 'hsopen': statsGame=v; window.scrollTo(0,0); break;
+    case 'hsback': statsGame=null; break;
     case 'rdel': removePlayer(v); break;
     case 'asignin': signIn(); return;
     case 'asignout': signOut(); return;
@@ -901,13 +905,14 @@ function renderHome(){
   // Trix status
   const tt=tTotals(), ks=tKingdoms(), tl=tLeader(tt);
   const tst = TS.sample ? L('exampleGame') : TS.deals.length===0 ? L('notStarted') : tOver() ? L('anyOver',{n:esc(tl.name)}) : L('trixStatus',{k:tCurK(ks)+1,n:esc(tl.name)});
-  const card=(id,title,alt,st,bandVar)=>`<button class="gcard press" data-a="open" data-v="${id}">
+  const card=(id,title,alt,st,bandVar,btn=L('cont'))=>`<button class="gcard press" data-a="open" data-v="${id}">
       <span class="sw" style="background-image:var(${bandVar})" aria-hidden="true"></span>
       <span class="gb"><span class="gt">${title}${alt?` <span class="alt" dir="rtl">${alt}</span>`:''}</span><span class="st">${st}</span>
-      <span class="btn primary go">${L('cont')}</span></span></button>`;
+      <span class="btn primary go">${btn}</span></span></button>`;
   document.getElementById('app').innerHTML = `<div class="games">
     ${card('hand',L('gHand'),P.lang==='ar'?'':'هند',hst,'--sadu-band')}
     ${card('trix',L('gTrix'),P.lang==='ar'?'':'تركس',tst,'--sadu-band-g')}
+    ${card('stats',L('hsCard'),'',statsCardStatus(),'--sadu-band',L('hsOpen'))}
     <div class="gsoon">${L('moreSoon')}</div></div>`;
   document.getElementById('sheet').innerHTML = sheetHTML();
 }
@@ -1210,6 +1215,7 @@ function tSaveDeal(){
 // Android back button: close the topmost sheet or form; return true if something closed.
 window.__back = () => {
   if(showSettings){ showSettings=false; render(); return true; }
+  if(VIEW==='stats'){ if(statsGame) statsGame=null; else VIEW='home'; render(); return true; }
   if(VIEW==='trix'){
     if(TSET){ TSET=null; render(); return true; }
     if(TF.editing){ TF=tFresh(); render(); return true; }
@@ -1513,6 +1519,105 @@ async function pullPlayers(){
   const byName=new Map();
   rosterLive().forEach(p=>{ const k=p.name.toLowerCase(); if(byName.has(k)){ p.del=true; markPDirty(p.id); } else byName.set(k,p); });
   ROSTER=ROSTER.slice(-500); saveRoster();
+}
+
+/* =================== HISTORY & STATS ===================
+   VIEW='stats'. Built from the archive (ARCH) plus the current games. Players are matched by name
+   (case-insensitive). Leaderboard and best/worst count finished games only; special finishes count every round.
+   Past games open read-only (statsGame = gid). */
+let statsKind='hand', statsGame=null;
+const nkey = n => String(n||'').trim().toLowerCase();
+function gamesOf(kind){
+  const cur = kind==='hand' ? S : TS, out=new Map();
+  if(cur && !cur.sample && hasPlay(kind,cur)) out.set(cur.gid||'cur', {g:cur, current:true});
+  ARCH.filter(a=>a.kind===kind && hasPlay(kind,a.g)).forEach(a=>{ if(!out.has(a.g.gid)) out.set(a.g.gid,{g:a.g, current:false}); });
+  return [...out.values()].sort((a,b)=>(b.g.ts||0)-(a.g.ts||0));
+}
+function withTrix(g, fn){ const keep=TS; TS=g; try{ return fn(); } finally{ TS=keep; } }   // tPoints/tTeams read TS
+function gameTotals(kind,g){
+  if(kind==='hand'){ const t=Object.fromEntries(g.players.map(p=>[p.id,0])); g.history.forEach(r=>g.players.forEach(p=>t[p.id]+=pointsFor(r,p.id))); return t; }
+  return withTrix(g, ()=>tTotals());
+}
+const gameDone = (kind,g) => kind==='hand' ? g.history.length>=9 : trixDone(g);
+function gameResult(kind,g){           // per player: total that counts for ranking + winner flag
+  const tot=gameTotals(kind,g), score={};
+  if(kind==='trix' && g.mode==='partners'){ const P4=g.players; [[P4[0],P4[2]],[P4[1],P4[3]]].forEach(m=>{ const s=m.reduce((x,p)=>x+tot[p.id],0); m.forEach(p=>score[p.id]=s); }); }
+  else g.players.forEach(p=>score[p.id]=tot[p.id]);
+  const min=Math.min(...g.players.map(p=>score[p.id]));
+  return {tot, score, winners:g.players.filter(p=>score[p.id]===min)};
+}
+function buildStats(kind){
+  const games=gamesOf(kind), M=new Map();
+  const get = name => { const k=nkey(name); if(!M.has(k)) M.set(k,{name, games:0, wins:0, best:null, worst:null, sp:{}}); return M.get(k); };
+  [...games].reverse().forEach(({g})=>{
+    const done=gameDone(kind,g), res=gameResult(kind,g);
+    g.players.forEach(p=>{ const s=get(p.name); s.name=p.name;
+      if(done){ s.games++; if(res.winners.includes(p)) s.wins++; const v=res.score[p.id];
+        s.best = s.best===null ? v : Math.min(s.best,v); s.worst = s.worst===null ? v : Math.max(s.worst,v); } });
+    if(kind==='hand') g.history.forEach(r=>{ const p=g.players.find(x=>x.id===r.winner); if(!p) return; const t=(T[r.type]||{}).id||r.type; const sp=get(p.name).sp; sp[t]=(sp[t]||0)+1; });
+    else g.deals.forEach(d=>{
+      if(d.cs.includes('trix') && d.d && d.d.trix && d.d.trix[0]){ const p=g.players.find(x=>x.id===d.d.trix[0]); if(p){ const sp=get(p.name).sp; sp.trix1=(sp.trix1||0)+1; } }
+      if(d.cs.includes('king') && d.d && d.d.king && d.d.king.t){ const p=g.players.find(x=>x.id===d.d.king.t); if(p){ const sp=get(p.name).sp; sp.king=(sp.king||0)+1; } } });
+  });
+  const players=[...M.values()];
+  const board=players.filter(s=>s.games>0).sort((a,b)=>(b.wins/b.games)-(a.wins/a.games) || b.wins-a.wins || b.games-a.games || a.name.localeCompare(b.name));
+  return {games, players, board, finished:games.filter(x=>gameDone(kind,x.g)).length};
+}
+const gDate = g => g.ts ? new Date(g.ts).toLocaleDateString(P.lang==='ar'?'ar':'en',{day:'numeric',month:'short',year:'numeric'}) : '';
+function statsCardStatus(){
+  const n = buildStats('hand').finished + buildStats('trix').finished;
+  return n ? L('hsCardSub',{n}) : L('hsCardNone');
+}
+function renderStats(){
+  document.getElementById('apptitle').textContent = L('hsTitle');
+  document.getElementById('progress').innerHTML = '';
+  const st=buildStats(statsKind);
+  document.getElementById('subline').textContent = L(statsKind==='hand'?'gHand':'gTrix');
+  let html = `<div class="seg" role="group" style="margin-bottom:4px">${['hand','trix'].map(k=>`<button class="press" data-a="hskind" data-v="${k}" aria-pressed="${statsKind===k}">${L(k==='hand'?'gHand':'gTrix')}</button>`).join('')}</div>`;
+  const open = statsGame && st.games.find(x=>(x.g.gid||'cur')===statsGame);
+  if(open) html += statsGameHTML(statsKind, open);
+  else if(!st.games.length) html += `<div class="gsoon">${L('hsNone')}</div>`;
+  else {
+    // leaderboard
+    html += `<section><div class="sec-h"><h2>${L('hsBoard')}</h2><span class="hint">${L('hsOnly')}</span></div>`;
+    html += st.board.length ? `<div class="tbl-wrap"><table class="hstbl" style="min-width:0"><thead><tr><th>#</th><th class="nm">${L('hsPlayer')}</th><th>${L('hsRate')}</th><th>${L('hsWins')}</th><th>${L('hsBest')}</th><th>${L('hsWorst')}</th></tr></thead><tbody>
+      ${st.board.map((s,i)=>`<tr><td>${i+1}</td><td class="nm"><b>${esc(s.name)}</b></td><td class="num"><b>${Math.round(s.wins/s.games*100)}%</b></td><td class="num">${s.wins}/${s.games}</td><td class="num">${fmtT(s.best)}</td><td class="num">${fmtT(s.worst)}</td></tr>`).join('')}
+      </tbody></table></div>` : `<div class="gsoon">${L('hsNoFinished')}</div>`;
+    html += `</section>`;
+    // special finishes
+    const cols = statsKind==='hand' ? [['norm','H'],['joker','J'],['dbl','JJ'],['dblc','JJJ'],['tkh','T']] : [['trix1',L('hsTrix1')],['king',L('hsKing')]];
+    const rows = st.players.filter(s=>cols.some(([k])=>s.sp[k])).sort((a,b)=>cols.reduce((x,[k])=>x+(b.sp[k]||0),0)-cols.reduce((x,[k])=>x+(a.sp[k]||0),0));
+    if(rows.length){
+      html += `<section><div class="sec-h"><h2>${L(statsKind==='hand'?'hsSpecial':'hsTrixSpecial')}</h2></div>
+        <div class="tbl-wrap"><table class="hstbl" style="min-width:0"><thead><tr><th class="nm">${L('hsPlayer')}</th>${cols.map(([k,l])=>`<th${statsKind==='hand'?` title="${esc(tName2(k))}"`:''}>${esc(l)}</th>`).join('')}</tr></thead><tbody>
+        ${rows.map(s=>`<tr><td class="nm"><b>${esc(s.name)}</b></td>${cols.map(([k])=>`<td class="num">${s.sp[k]||'·'}</td>`).join('')}</tr>`).join('')}
+        </tbody></table></div>
+        ${statsKind==='hand'?`<div class="hint">${cols.map(([k,l])=>`<b>${l}</b> ${esc(tName2(k))}`).join(' · ')}</div>`:''}</section>`;
+    }
+    // past games
+    html += `<section><div class="sec-h"><h2>${L('hsHistory')}</h2><span class="hint">${L('hsView')}</span></div><div class="games">
+      ${st.games.map(({g,current})=>{ const done=gameDone(statsKind,g), res=gameResult(statsKind,g);
+        const who = done ? L('hsWon',{n:esc(res.winners.map(p=>p.name).join(' & '))}) : L('hsInProg');
+        return `<button class="hsrow press" data-a="hsopen" data-v="${esc(g.gid||'cur')}">
+          <span><b>${esc(g.players.map(p=>p.name).join(' · '))}</b><span class="hint">${esc(gDate(g))}${current?` · ${L('hsCurrent')}`:''}</span></span>
+          <span class="hswho${done?' won':''}">${who}</span></button>`; }).join('')}</div></section>`;
+  }
+  document.getElementById('app').innerHTML = html;
+  document.getElementById('sheet').innerHTML = sheetHTML();
+}
+const tName2 = k => { const t=T[k]; return t ? (P.lang==='ar'?t.ar:t.en) : k; };
+function statsGameHTML(kind, {g}){
+  const res=gameResult(kind,g), done=gameDone(kind,g);
+  const head=`<tr><th>#</th>${g.players.map(p=>`<th>${esc(p.name)}</th>`).join('')}</tr>`;
+  let body='';
+  if(kind==='hand') body=g.history.map((r,i)=>{ const w=g.players.find(p=>p.id===r.winner);
+    return `<tr><td class="nm rl"><b>${i+1}</b> <span class="hint">${esc(w?w.name:'')} · ${esc(tName2((T[r.type]||{}).id||r.type))}</span></td>${g.players.map(p=>`<td class="num">${fmt(pointsFor(r,p.id))}</td>`).join('')}</tr>`; }).join('');
+  else body=withTrix(g,()=>g.deals.map(d=>{ const pts=tPoints(d), o=g.players.find(p=>p.id===d.owner);
+    return `<tr><td class="nm rl"><b>${d.k+1}</b> <span class="hint">${esc(o?o.name:'')} · ${d.cs.map(c=>esc(cAb(TXI[c]))).join(' ')}</span></td>${g.players.map(p=>`<td class="num">${fmt(pts[p.id]||0)}</td>`).join('')}</tr>`; }).join(''));
+  const foot=`<tr><th>${L('hsTotal')}</th>${g.players.map(p=>`<th class="num${res.winners.includes(p)&&done?' won':''}">${fmtT(res.tot[p.id])}</th>`).join('')}</tr>`;
+  return `<button class="btn press" data-a="hsback" style="justify-self:start">${L('hsAll')}</button>
+    <section><div class="sec-h"><h2>${esc(gDate(g))||L('hsHistory')}</h2><span class="hint">${done?L('hsWon',{n:esc(res.winners.map(p=>p.name).join(' & '))}):L('hsInProg')} · ${L('hsView')}</span></div>
+    <div class="tbl-wrap"><table class="hstbl" style="min-width:0"><thead>${head}</thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table></div></section>`;
 }
 
 render();
