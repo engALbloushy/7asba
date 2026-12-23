@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MPQkVatHDoInfxrG1w8UmRq87F9qQxcbeoY0qQtRClg=' 'sha256-KtqX/dTFKmFgreZMXrrvEQiJc00NWi+lgOmhRPZuPjQ='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://qoqvdrognjlxbnlidono.supabase.co; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-E1K7gNEZn+9jkUSvhH6Xrl5i7aYTtQKlXFvtLl2QFXA=' 'sha256-KtqX/dTFKmFgreZMXrrvEQiJc00NWi+lgOmhRPZuPjQ='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://qoqvdrognjlxbnlidono.supabase.co; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#8E1D24">
@@ -29,7 +29,7 @@ html,body{overscroll-behavior-y:none}
 @font-face{font-family:'IBM Plex Sans Arabic';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-mono-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-.standings.teams .nm{white-space:normal;overflow:visible;text-overflow:clip}.standings.teams .rk{flex-wrap:wrap}.tmates{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--muted)}.tmates b{color:var(--ink);font-weight:600}.livebar{display:flex;align-items:center;gap:8px;width:100%;padding:10px 14px;border-radius:var(--r);background:var(--red-soft);color:var(--red);font-weight:600;font-size:14px;border:1px solid var(--red);text-align:start}.livebar.ended{background:var(--sunk);color:var(--muted);border-color:var(--line)}.livebar .dot,.live-on .dot{width:10px;height:10px;border-radius:50%;background:currentColor;flex:none;animation:lvp 1.6s infinite}.livebar.ended .dot{animation:none}@keyframes lvp{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.livebar .dot,.live-on .dot{animation:none}}.live-on{display:flex;align-items:center;gap:8px;color:var(--red)}.qrbox{justify-self:center;background:#fff;padding:8px;border-radius:12px;width:min(240px,70vw)}.qrbox svg{display:block;width:100%;height:auto}.lvlink{width:100%;min-height:var(--tap);padding:8px 12px;border:1px solid var(--line-strong);border-radius:12px;background:var(--sunk);font-size:14px;color:inherit}.liveview .sec-h .hint,.liveview [data-a="undo"],.liveview .final .chips{display:none}.tbl-wrap table.hstbl th,.tbl-wrap table.hstbl td{padding:10px 6px;text-align:center}.tbl-wrap table.hstbl .nm{text-align:start;white-space:normal;padding-inline-start:12px}.tbl-wrap table.hstbl td.rl{min-width:96px;max-width:140px;font-size:14px}.tbl-wrap table.hstbl .rl .hint{display:block}.hsrow{display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;min-height:var(--tap);width:100%;box-shadow:var(--shadow);color:inherit}.hsrow>span:first-child{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}.hswho{font-size:14px;color:var(--muted);text-align:end;flex:none;max-width:45%}.hswho.won,th.won{color:var(--win);font-weight:700}.chip.rchip{flex-direction:row;gap:2px;padding-inline-end:2px}.chip.rchip button{border:0;background:none;min-width:36px;min-height:36px;border-radius:999px;font-size:20px;line-height:1;color:var(--muted);display:inline-grid;place-items:center}.chip.rchip button:hover{color:var(--red)}</style>
+.type-tag .ok{color:var(--win);font-weight:600}.type-tag .bad{color:var(--red);font-weight:600}tr.late{opacity:.45}.tgtbl{min-width:0;width:100%;table-layout:fixed}.tgtbl th{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.type-tag .bidby{font-size:11px;color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0;overflow-wrap:anywhere}.standings.teams .nm{white-space:normal;overflow:visible;text-overflow:clip}.standings.teams .rk{flex-wrap:wrap}.tmates{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;color:var(--muted)}.tmates b{color:var(--ink);font-weight:600}.livebar{display:flex;align-items:center;gap:8px;width:100%;padding:10px 14px;border-radius:var(--r);background:var(--red-soft);color:var(--red);font-weight:600;font-size:14px;border:1px solid var(--red);text-align:start}.livebar.ended{background:var(--sunk);color:var(--muted);border-color:var(--line)}.livebar .dot,.live-on .dot{width:10px;height:10px;border-radius:50%;background:currentColor;flex:none;animation:lvp 1.6s infinite}.livebar.ended .dot{animation:none}@keyframes lvp{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.livebar .dot,.live-on .dot{animation:none}}.live-on{display:flex;align-items:center;gap:8px;color:var(--red)}.qrbox{justify-self:center;background:#fff;padding:8px;border-radius:12px;width:min(240px,70vw)}.qrbox svg{display:block;width:100%;height:auto}.lvlink{width:100%;min-height:var(--tap);padding:8px 12px;border:1px solid var(--line-strong);border-radius:12px;background:var(--sunk);font-size:14px;color:inherit}.liveview .sec-h .hint,.liveview [data-a="undo"],.liveview .final .chips{display:none}.tbl-wrap table.hstbl th,.tbl-wrap table.hstbl td{padding:10px 6px;text-align:center}.tbl-wrap table.hstbl .nm{text-align:start;white-space:normal;padding-inline-start:12px}.tbl-wrap table.hstbl td.rl{min-width:96px;max-width:140px;font-size:14px}.tbl-wrap table.hstbl .rl .hint{display:block}.hsrow{display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;min-height:var(--tap);width:100%;box-shadow:var(--shadow);color:inherit}.hsrow>span:first-child{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}.hswho{font-size:14px;color:var(--muted);text-align:end;flex:none;max-width:45%}.hswho.won,th.won{color:var(--win);font-weight:700}.chip.rchip{flex-direction:row;gap:2px;padding-inline-end:2px}.chip.rchip button{border:0;background:none;min-width:36px;min-height:36px;border-radius:999px;font-size:20px;line-height:1;color:var(--muted);display:inline-grid;place-items:center}.chip.rchip button:hover{color:var(--red)}</style>
 </head><body>
 <title>Hand Scorekeeper</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -459,8 +459,8 @@ const LRI='\u2066', PDI='\u2069';   // keep the sign on the left in Arabic (RTL)
 const fmt = n => LRI+(n<0 ? '−'+Math.abs(n) : (n>0?'+':'')+n)+PDI;
 const fmtT = n => LRI+(n<0 ? '−'+Math.abs(n) : String(n))+PDI;
 
-Object.assign(STR.en,{aDelete:'Delete my account', aDelConfirm:'Tap again to delete everything', aDelWarn:'This permanently deletes your account, all synced games, saved players and live links, and erases the games on this phone. It can’t be undone.', aDelOffline:'Connect to the internet to delete your account.', aDelFail:'Couldn’t delete your account. Nothing was removed. Please try again.', aDeleted:'Your account and all its data were deleted.', tmPlay:'Play as', tmSolo:'Individual', tmTeams:'Teams', tmWho:'Who is {n}’s partner?', tmRule:'When a player finishes, his partner gets the same points, even if he went down. No From the hand.', tmMate:'{n} gets the same points as his partner.', hsDelete:'Delete this game', hsDelConfirm:'Tap again to delete', hsDeleted:'Game deleted', hsClear:'Clear {g} history', hsClearConfirm:'Tap again to delete all past {g} games', hsCleared:'History cleared', hsContinue:'Continue this game', hsContinued:'Game reopened. Your previous game moved to History.', hsGoGame:'Go to game', hsClearHint:'Your current game is kept.', lvTitle:'Live game', lvIntro:'Share a link so friends can watch the scores update live. They don’t need the app or an account.', lvStart:'Share live game', lvOn:'Live now', lvShare:'Share link', lvStop:'Stop sharing', lvLink:'Live game link', lvHint:'Friends can scan the code or open the link. Sharing stops when the game ends.', lvPending:'Waiting to upload the latest scores…', lvNeedSign:'Sign in with Google to share a game live.', lvSample:'Start a real game to share it live.', lvOver:'This game is over. Start a new one to share it live.', lvStopped:'Stopped sharing. The link shows the final scores for 24 hours.', lvCopied:'Link copied', lvShareTitle:'Watch our game live on Hasba', lvQrLabel:'QR code for the live game link', lvBar:'Live: friends can watch. Tap to manage.', lvWatch:'Live game', lvWatching:'Live · updated {t}', lvEnded:'Game over · final scores', lvReconnect:'reconnecting…', lvLoading:'Loading the live game…', lvGone:'This live game has ended, or the link is wrong.', lvOffline:'Can’t reach the live game. Check your internet.', lvBack:'Open my games', hsTitle:'History & stats', hsCard:'History & stats', hsOpen:'Open', hsCardSub:'{n} finished games', hsCardNone:'Past games and leaderboards', hsBoard:'Leaderboard', hsPlayer:'Player', hsRate:'Win rate', hsWins:'Wins', hsBest:'Best', hsWorst:'Worst', hsSpecial:'Special finishes', hsTrixSpecial:'Trix & King', hsTrix1:'1st in Trix', hsKing:'King taken', hsHistory:'Past games', hsInProg:'In progress', hsWon:'Won by {n}', hsNone:'No games yet. Games you play will show up here.', hsNoFinished:'Finish a game to see the leaderboard.', hsOnly:'Finished games only', hsAll:'‹ All games', hsTotal:'Total', hsView:'View only', hsCurrent:'Current game', rSaved:'Saved players', rHint:'Names you use in games are saved here. Tap × to remove one.', rNone:'Names you use in games will be saved here automatically.', rFull:'All seats are filled.', rAllUsed:'All saved players are already in this game.', rRemove:'Remove {n}', rRemoved:'Removed {n}', acct:'Account', aSignIn:'Sign in with Google', aHint:'Optional. Keeps your games safe and in sync on all your phones.', aSignedIn:'Signed in as {n}', aSignOut:'Sign out', aSyncing:'Syncing…', aSynced:'Synced {t}', aJustNow:'just now', aOfflineSt:'Offline. Will sync when you’re back online.', aErr:'Couldn’t sync. Will try again.', aWelcome:'Signed in. Welcome, {n}', aFail:'Sign-in didn’t finish. Please try again.', aOffline:'You’re offline. Connect to the internet to sign in.', aOut:'Signed out. Your games stay on this phone.', aExpired:'Please sign in again to keep syncing.', aPrivacy:'Privacy policy'});
-Object.assign(STR.ar,{aDelete:'حذف حسابي', aDelConfirm:'اضغط مرة أخرى لحذف كل شيء', aDelWarn:'سيتم حذف حسابك نهائيًا مع كل الألعاب المزامنة واللاعبين المحفوظين وروابط البث، ومسح الألعاب من هذا الجهاز. لا يمكن التراجع عن ذلك.', aDelOffline:'اتصل بالإنترنت لحذف حسابك.', aDelFail:'تعذّر حذف حسابك ولم يُحذف شيء. حاول مرة أخرى.', aDeleted:'تم حذف حسابك وكل بياناته.', tmPlay:'طريقة اللعب', tmSolo:'فردي', tmTeams:'فرق', tmWho:'من شريك {n}؟', tmRule:'عندما يخلّص لاعب، يأخذ شريكه نفس النقاط حتى لو كان نازل. لا يوجد من الإيد.', tmMate:'{n} يأخذ نفس نقاط شريكه.', hsDelete:'حذف هذه اللعبة', hsDelConfirm:'اضغط مرة أخرى للحذف', hsDeleted:'تم حذف اللعبة', hsClear:'مسح سجل {g}', hsClearConfirm:'اضغط مرة أخرى لحذف كل ألعاب {g} السابقة', hsCleared:'تم مسح السجل', hsContinue:'متابعة هذه اللعبة', hsContinued:'أُعيد فتح اللعبة، ونُقلت لعبتك السابقة إلى السجل.', hsGoGame:'الذهاب إلى اللعبة', hsClearHint:'لعبتك الحالية تبقى كما هي.', lvTitle:'اللعبة المباشرة', lvIntro:'شارك رابطًا ليتابع أصدقاؤك النتائج مباشرة، بدون تطبيق أو حساب.', lvStart:'مشاركة اللعبة مباشرة', lvOn:'مباشر الآن', lvShare:'مشاركة الرابط', lvStop:'إيقاف المشاركة', lvLink:'رابط اللعبة المباشرة', lvHint:'يمكن لأصدقائك مسح الرمز أو فتح الرابط. تتوقف المشاركة عند انتهاء اللعبة.', lvPending:'بانتظار رفع آخر النتائج…', lvNeedSign:'سجّل الدخول بحساب Google لمشاركة اللعبة مباشرة.', lvSample:'ابدأ لعبة حقيقية لمشاركتها مباشرة.', lvOver:'انتهت هذه اللعبة. ابدأ لعبة جديدة لمشاركتها.', lvStopped:'تم إيقاف المشاركة. الرابط يعرض النتائج النهائية لمدة ٢٤ ساعة.', lvCopied:'تم نسخ الرابط', lvShareTitle:'تابع لعبتنا مباشرة على حسبه', lvQrLabel:'رمز QR لرابط اللعبة المباشرة', lvBar:'مباشر: أصدقاؤك يتابعون. اضغط للإدارة.', lvWatch:'لعبة مباشرة', lvWatching:'مباشر · آخر تحديث {t}', lvEnded:'انتهت اللعبة · النتائج النهائية', lvReconnect:'جارٍ إعادة الاتصال…', lvLoading:'جارٍ تحميل اللعبة المباشرة…', lvGone:'انتهت هذه اللعبة المباشرة أو الرابط غير صحيح.', lvOffline:'تعذّر الوصول إلى اللعبة المباشرة. تحقق من الإنترنت.', lvBack:'فتح ألعابي', hsTitle:'السجل والإحصائيات', hsCard:'السجل والإحصائيات', hsOpen:'فتح', hsCardSub:'{n} ألعاب منتهية', hsCardNone:'الألعاب السابقة ولوحة الصدارة', hsBoard:'لوحة الصدارة', hsPlayer:'اللاعب', hsRate:'نسبة الفوز', hsWins:'الفوز', hsBest:'الأفضل', hsWorst:'الأسوأ', hsSpecial:'أنواع التخليص', hsTrixSpecial:'التركس والشيخ', hsTrix1:'الأول في التركس', hsKing:'أخذ الشيخ', hsHistory:'الألعاب السابقة', hsInProg:'جارية', hsWon:'الفائز: {n}', hsNone:'لا توجد ألعاب بعد. ستظهر هنا الألعاب التي تلعبها.', hsNoFinished:'أنهِ لعبة لتظهر لوحة الصدارة.', hsOnly:'الألعاب المنتهية فقط', hsAll:'› كل الألعاب', hsTotal:'المجموع', hsView:'للعرض فقط', hsCurrent:'اللعبة الحالية', rSaved:'اللاعبون المحفوظون', rHint:'تُحفظ هنا الأسماء التي تستخدمها في الألعاب. اضغط × لحذف اسم.', rNone:'ستُحفظ هنا تلقائيًا الأسماء التي تستخدمها في الألعاب.', rFull:'كل المقاعد ممتلئة.', rAllUsed:'كل اللاعبين المحفوظين موجودون في هذه اللعبة.', rRemove:'حذف {n}', rRemoved:'تم حذف {n}', acct:'الحساب', aSignIn:'تسجيل الدخول بحساب Google', aHint:'اختياري. يحفظ ألعابك ويزامنها على كل أجهزتك.', aSignedIn:'مسجّل باسم {n}', aSignOut:'تسجيل الخروج', aSyncing:'جارٍ المزامنة…', aSynced:'تمت المزامنة {t}', aJustNow:'الآن', aOfflineSt:'غير متصل. ستتم المزامنة عند عودة الإنترنت.', aErr:'تعذّرت المزامنة. ستتم المحاولة مجددًا.', aWelcome:'تم تسجيل الدخول. أهلًا {n}', aFail:'لم يكتمل تسجيل الدخول. حاول مرة أخرى.', aOffline:'أنت غير متصل. اتصل بالإنترنت لتسجيل الدخول.', aOut:'تم تسجيل الخروج. ألعابك باقية على هذا الجهاز.', aExpired:'سجّل الدخول مرة أخرى لمواصلة المزامنة.', aPrivacy:'سياسة الخصوصية'});
+Object.assign(STR.en,{gKout:'Kout', gBaloot:'Baloot', tgUs:'Us', tgThem:'Them', tgLeadStatus:'{n} leading · {a}–{b}', tgTied:'Tied at {a}', tgToGo:'{n} to win', koSub:'{p} players · first to {t}', blSub:'First to {t}', tgFinal:'Final score {a}–{b}', blCoffeeWon:'Won with a Coffee (قهوة).', koBo4:'Bo Arba’ · 4 players', koBo6:'Bo Sitta · 6 players', tgTarget:'Play to', tgTeamNames:'Team names (optional)', tgNamesHint:'Leave empty to show Us / Them.', blTargetHint:'First team to 152 wins.', koBid:'Bid', blRound:'Round', koMade:'Made', koFailed:'Failed', blCoffee:'Coffee', tgSampleNote:'This is an example game. Start a new game from Settings when you’re ready.', koWhoBid:'Who won the bid?', koPreview:'Made: {m} · Failed: {f}', koPick:'Pick the team and the bid, then tap Made or Failed.', blPoints:'Points this round', blDouble:'Doubling', blNoDouble:'None', blMultHint:'Both teams’ points are multiplied by {m}.', blCoffeeBy:'Coffee: {n} win', blCoffeeHint:'Coffee (قهوة) ends the game: that team wins.', blCoffeeNote:'Coffee: {n} win the game. Tap it again to undo.', blErr:'Points must be whole numbers from 0 to 999.', blErrZero:'Enter the points for at least one team.', koRef:'Kout points', koTricks:'{n} tricks', koToThem:'to the other team', koRefHint:'The same bids and points for 4 and 6 players. A Bawan made as the first bid wins the game at once.', blRef:'Baloot', blRefHint:'Type both teams’ points each round. Doubling multiplies them; Coffee wins the game. First to 152.', tgLastChange:'last change', kb_malzoom:'Malzoom', kb_bab:'Bab', kb_sitta:'Sitta', kb_sab:'Sab’a', kb_thmn:'Thmania', kb_bawan:'Bawan', aDelete:'Delete my account', aDelConfirm:'Tap again to delete everything', aDelWarn:'This permanently deletes your account, all synced games, saved players and live links, and erases the games on this phone. It can’t be undone.', aDelOffline:'Connect to the internet to delete your account.', aDelFail:'Couldn’t delete your account. Nothing was removed. Please try again.', aDeleted:'Your account and all its data were deleted.', tmPlay:'Play as', tmSolo:'Individual', tmTeams:'Teams', tmWho:'Who is {n}’s partner?', tmRule:'When a player finishes, his partner gets the same points, even if he went down. No From the hand.', tmMate:'{n} gets the same points as his partner.', hsDelete:'Delete this game', hsDelConfirm:'Tap again to delete', hsDeleted:'Game deleted', hsClear:'Clear {g} history', hsClearConfirm:'Tap again to delete all past {g} games', hsCleared:'History cleared', hsContinue:'Continue this game', hsContinued:'Game reopened. Your previous game moved to History.', hsGoGame:'Go to game', hsClearHint:'Your current game is kept.', lvTitle:'Live game', lvIntro:'Share a link so friends can watch the scores update live. They don’t need the app or an account.', lvStart:'Share live game', lvOn:'Live now', lvShare:'Share link', lvStop:'Stop sharing', lvLink:'Live game link', lvHint:'Friends can scan the code or open the link. Sharing stops when the game ends.', lvPending:'Waiting to upload the latest scores…', lvNeedSign:'Sign in with Google to share a game live.', lvSample:'Start a real game to share it live.', lvOver:'This game is over. Start a new one to share it live.', lvStopped:'Stopped sharing. The link shows the final scores for 24 hours.', lvCopied:'Link copied', lvShareTitle:'Watch our game live on Hasba', lvQrLabel:'QR code for the live game link', lvBar:'Live: friends can watch. Tap to manage.', lvWatch:'Live game', lvWatching:'Live · updated {t}', lvEnded:'Game over · final scores', lvReconnect:'reconnecting…', lvLoading:'Loading the live game…', lvGone:'This live game has ended, or the link is wrong.', lvOffline:'Can’t reach the live game. Check your internet.', lvBack:'Open my games', hsTitle:'History & stats', hsCard:'History & stats', hsOpen:'Open', hsCardSub:'{n} finished games', hsCardNone:'Past games and leaderboards', hsBoard:'Leaderboard', hsPlayer:'Player', hsRate:'Win rate', hsWins:'Wins', hsBest:'Best', hsWorst:'Worst', hsSpecial:'Special finishes', hsTrixSpecial:'Trix & King', hsTrix1:'1st in Trix', hsKing:'King taken', hsHistory:'Past games', hsInProg:'In progress', hsWon:'Won by {n}', hsNone:'No games yet. Games you play will show up here.', hsNoFinished:'Finish a game to see the leaderboard.', hsOnly:'Finished games only', hsAll:'‹ All games', hsTotal:'Total', hsView:'View only', hsCurrent:'Current game', rSaved:'Saved players', rHint:'Names you use in games are saved here. Tap × to remove one.', rNone:'Names you use in games will be saved here automatically.', rFull:'All seats are filled.', rAllUsed:'All saved players are already in this game.', rRemove:'Remove {n}', rRemoved:'Removed {n}', acct:'Account', aSignIn:'Sign in with Google', aHint:'Optional. Keeps your games safe and in sync on all your phones.', aSignedIn:'Signed in as {n}', aSignOut:'Sign out', aSyncing:'Syncing…', aSynced:'Synced {t}', aJustNow:'just now', aOfflineSt:'Offline. Will sync when you’re back online.', aErr:'Couldn’t sync. Will try again.', aWelcome:'Signed in. Welcome, {n}', aFail:'Sign-in didn’t finish. Please try again.', aOffline:'You’re offline. Connect to the internet to sign in.', aOut:'Signed out. Your games stay on this phone.', aExpired:'Please sign in again to keep syncing.', aPrivacy:'Privacy policy'});
+Object.assign(STR.ar,{gKout:'كوت', gBaloot:'بلوت', tgUs:'لنا', tgThem:'لهم', tgLeadStatus:'{n} متقدم · {a}–{b}', tgTied:'تعادل عند {a}', tgToGo:'باقي {n} للفوز', koSub:'{p} لاعبين · أول من يصل {t}', blSub:'أول من يصل {t}', tgFinal:'النتيجة النهائية {a}–{b}', blCoffeeWon:'فاز بالقهوة.', koBo4:'بو أربعة · 4 لاعبين', koBo6:'بو ستة · 6 لاعبين', tgTarget:'اللعب إلى', tgTeamNames:'أسماء الفريقين (اختياري)', tgNamesHint:'اتركها فارغة ليظهر لنا / لهم.', blTargetHint:'أول فريق يصل 152 يفوز.', koBid:'الطلب', blRound:'الجولة', koMade:'جاب', koFailed:'ما جاب', blCoffee:'قهوة', tgSampleNote:'هذه لعبة تجريبية. ابدأ لعبة جديدة من الإعدادات عندما تكون جاهزًا.', koWhoBid:'من أخذ الطلب؟', koPreview:'جاب: {m} · ما جاب: {f}', koPick:'اختر الفريق والطلب، ثم اضغط جاب أو ما جاب.', blPoints:'نقاط الجولة', blDouble:'الدبل', blNoDouble:'بدون', blMultHint:'تُضرب نقاط الفريقين في {m}.', blCoffeeBy:'قهوة: {n}', blCoffeeHint:'القهوة تنهي اللعبة ويفوز ذلك الفريق.', blCoffeeNote:'قهوة: {n} يفوز باللعبة. اضغط عليها مرة أخرى للإلغاء.', blErr:'النقاط أرقام صحيحة من 0 إلى 999.', blErrZero:'أدخل نقاط فريق واحد على الأقل.', koRef:'نقاط الكوت', koTricks:'{n} أكلات', koToThem:'للفريق الآخر', koRefHint:'نفس الطلبات والنقاط لبو أربعة وبو ستة. إذا كان أول طلب باون وجابه الفريق يفوز باللعبة فورًا.', blRef:'البلوت', blRefHint:'أدخل نقاط الفريقين كل جولة. الدبل يضاعفها، والقهوة تنهي اللعبة. أول من يصل 152 يفوز.', tgLastChange:'آخر تغيير', kb_malzoom:'ملزوم', kb_bab:'باب', kb_sitta:'ستة', kb_sab:'سبعة', kb_thmn:'ثمانية', kb_bawan:'باون', aDelete:'حذف حسابي', aDelConfirm:'اضغط مرة أخرى لحذف كل شيء', aDelWarn:'سيتم حذف حسابك نهائيًا مع كل الألعاب المزامنة واللاعبين المحفوظين وروابط البث، ومسح الألعاب من هذا الجهاز. لا يمكن التراجع عن ذلك.', aDelOffline:'اتصل بالإنترنت لحذف حسابك.', aDelFail:'تعذّر حذف حسابك ولم يُحذف شيء. حاول مرة أخرى.', aDeleted:'تم حذف حسابك وكل بياناته.', tmPlay:'طريقة اللعب', tmSolo:'فردي', tmTeams:'فرق', tmWho:'من شريك {n}؟', tmRule:'عندما يخلّص لاعب، يأخذ شريكه نفس النقاط حتى لو كان نازل. لا يوجد من الإيد.', tmMate:'{n} يأخذ نفس نقاط شريكه.', hsDelete:'حذف هذه اللعبة', hsDelConfirm:'اضغط مرة أخرى للحذف', hsDeleted:'تم حذف اللعبة', hsClear:'مسح سجل {g}', hsClearConfirm:'اضغط مرة أخرى لحذف كل ألعاب {g} السابقة', hsCleared:'تم مسح السجل', hsContinue:'متابعة هذه اللعبة', hsContinued:'أُعيد فتح اللعبة، ونُقلت لعبتك السابقة إلى السجل.', hsGoGame:'الذهاب إلى اللعبة', hsClearHint:'لعبتك الحالية تبقى كما هي.', lvTitle:'اللعبة المباشرة', lvIntro:'شارك رابطًا ليتابع أصدقاؤك النتائج مباشرة، بدون تطبيق أو حساب.', lvStart:'مشاركة اللعبة مباشرة', lvOn:'مباشر الآن', lvShare:'مشاركة الرابط', lvStop:'إيقاف المشاركة', lvLink:'رابط اللعبة المباشرة', lvHint:'يمكن لأصدقائك مسح الرمز أو فتح الرابط. تتوقف المشاركة عند انتهاء اللعبة.', lvPending:'بانتظار رفع آخر النتائج…', lvNeedSign:'سجّل الدخول بحساب Google لمشاركة اللعبة مباشرة.', lvSample:'ابدأ لعبة حقيقية لمشاركتها مباشرة.', lvOver:'انتهت هذه اللعبة. ابدأ لعبة جديدة لمشاركتها.', lvStopped:'تم إيقاف المشاركة. الرابط يعرض النتائج النهائية لمدة ٢٤ ساعة.', lvCopied:'تم نسخ الرابط', lvShareTitle:'تابع لعبتنا مباشرة على حسبه', lvQrLabel:'رمز QR لرابط اللعبة المباشرة', lvBar:'مباشر: أصدقاؤك يتابعون. اضغط للإدارة.', lvWatch:'لعبة مباشرة', lvWatching:'مباشر · آخر تحديث {t}', lvEnded:'انتهت اللعبة · النتائج النهائية', lvReconnect:'جارٍ إعادة الاتصال…', lvLoading:'جارٍ تحميل اللعبة المباشرة…', lvGone:'انتهت هذه اللعبة المباشرة أو الرابط غير صحيح.', lvOffline:'تعذّر الوصول إلى اللعبة المباشرة. تحقق من الإنترنت.', lvBack:'فتح ألعابي', hsTitle:'السجل والإحصائيات', hsCard:'السجل والإحصائيات', hsOpen:'فتح', hsCardSub:'{n} ألعاب منتهية', hsCardNone:'الألعاب السابقة ولوحة الصدارة', hsBoard:'لوحة الصدارة', hsPlayer:'اللاعب', hsRate:'نسبة الفوز', hsWins:'الفوز', hsBest:'الأفضل', hsWorst:'الأسوأ', hsSpecial:'أنواع التخليص', hsTrixSpecial:'التركس والشيخ', hsTrix1:'الأول في التركس', hsKing:'أخذ الشيخ', hsHistory:'الألعاب السابقة', hsInProg:'جارية', hsWon:'الفائز: {n}', hsNone:'لا توجد ألعاب بعد. ستظهر هنا الألعاب التي تلعبها.', hsNoFinished:'أنهِ لعبة لتظهر لوحة الصدارة.', hsOnly:'الألعاب المنتهية فقط', hsAll:'› كل الألعاب', hsTotal:'المجموع', hsView:'للعرض فقط', hsCurrent:'اللعبة الحالية', rSaved:'اللاعبون المحفوظون', rHint:'تُحفظ هنا الأسماء التي تستخدمها في الألعاب. اضغط × لحذف اسم.', rNone:'ستُحفظ هنا تلقائيًا الأسماء التي تستخدمها في الألعاب.', rFull:'كل المقاعد ممتلئة.', rAllUsed:'كل اللاعبين المحفوظين موجودون في هذه اللعبة.', rRemove:'حذف {n}', rRemoved:'تم حذف {n}', acct:'الحساب', aSignIn:'تسجيل الدخول بحساب Google', aHint:'اختياري. يحفظ ألعابك ويزامنها على كل أجهزتك.', aSignedIn:'مسجّل باسم {n}', aSignOut:'تسجيل الخروج', aSyncing:'جارٍ المزامنة…', aSynced:'تمت المزامنة {t}', aJustNow:'الآن', aOfflineSt:'غير متصل. ستتم المزامنة عند عودة الإنترنت.', aErr:'تعذّرت المزامنة. ستتم المحاولة مجددًا.', aWelcome:'تم تسجيل الدخول. أهلًا {n}', aFail:'لم يكتمل تسجيل الدخول. حاول مرة أخرى.', aOffline:'أنت غير متصل. اتصل بالإنترنت لتسجيل الدخول.', aOut:'تم تسجيل الخروج. ألعابك باقية على هذا الجهاز.', aExpired:'سجّل الدخول مرة أخرى لمواصلة المزامنة.', aPrivacy:'سياسة الخصوصية'});
 /* prefs */
 let P = {lang:'en', theme:null};
 try{ const v=JSON.parse(localStorage.getItem(PKEY));   // only accept known values
@@ -577,6 +577,8 @@ function render(){
   if(VIEW==='trix') return renderTrix();
   if(VIEW==='stats') return renderStats();
   if(VIEW==='live') return renderLive();
+  if(VIEW==='kout') return renderKout();
+  if(VIEW==='baloot') return renderBaloot();
   renderHand();
 }
 function renderHand(){
@@ -773,7 +775,7 @@ function settingsHTML(){
           <button class="press" data-a="lang" data-v="ar" aria-pressed="${P.lang==='ar'}" lang="ar">العربية</button>
         </div></div>
     </div>
-    ${VIEW==='hand'||VIEW==='trix' ? liveSectionHTML(VIEW) : ''}
+    ${VIEW==='hand'||VIEW==='trix' ? liveSectionHTML(VIEW) : ''}${VIEW==='kout'||VIEW==='baloot' ? tgSettingsHTML(VIEW) : ''}
     ${VIEW==='live'?'':rosterSettingsHTML()}
     ${VIEW==='live'?'':accountHTML()}
     ${VIEW==='trix' ? trixSettingsHTML() : VIEW!=='hand' ? '' : `<div class="set-sec"><h4>${L('game')}</h4>
@@ -841,6 +843,7 @@ document.addEventListener('click', ev=>{
   if(a==='home'){ if(VIEW==='live') leaveLive(); VIEW='home'; showSettings=false; F.picking=null; render(); window.scrollTo(0,0); return; }
   if(a==='open'){ VIEW=v; statsGame=null; showSettings=false; render(); window.scrollTo(0,0); return; }
   if(a[0]==='x'){ return trixAction(a, v, el, ev); }
+  if(a.startsWith('ko_')||a.startsWith('bl_')) return tgAction(a, v);
   switch(a){
     case 'pick': F.picking = v; render(); document.querySelector('.ptype')?.focus(); return;
     case 'pickclose': F.picking=null; break;
@@ -959,6 +962,8 @@ function renderHome(){
   document.getElementById('app').innerHTML = `<div class="games">
     ${card('hand',L('gHand'),P.lang==='ar'?'':'هند',hst,'--sadu-band')}
     ${card('trix',L('gTrix'),P.lang==='ar'?'':'تركس',tst,'--sadu-band-g')}
+    ${card('kout',L('gKout'),P.lang==='ar'?'':'كوت',tgStatus('kout',KO),'--sadu-band')}
+    ${card('baloot',L('gBaloot'),P.lang==='ar'?'':'بلوت',tgStatus('baloot',BL),'--sadu-band-g')}
     ${card('stats',L('hsCard'),'',statsCardStatus(),'--sadu-band',L('hsOpen'))}
     <div class="gsoon">${L('moreSoon')}</div></div>`;
   document.getElementById('sheet').innerHTML = sheetHTML();
@@ -1265,6 +1270,8 @@ window.__back = () => {
   if(showSettings){ showSettings=false; render(); return true; }
   if(VIEW==='stats'){ if(statsGame) statsGame=null; else VIEW='home'; render(); return true; }
   if(VIEW==='live'){ leaveLive(); VIEW='home'; render(); return true; }
+  if(VIEW==='kout'){ if(KSET) KSET=null; else if(KF.editing) KF={team:null,bid:null,editing:null}; else VIEW='home'; render(); return true; }
+  if(VIEW==='baloot'){ if(BSET) BSET=null; else if(BF.editing) BF={mult:1,coffee:null,editing:null,us:'',them:''}; else VIEW='home'; render(); return true; }
   if(VIEW==='trix'){
     if(TSET){ TSET=null; render(); return true; }
     if(TF.editing){ TF=tFresh(); render(); return true; }
@@ -4154,6 +4161,239 @@ function renderLive(){
   if(c && CODE_RE.test(c)){ VIEW='live'; LV={code:c, state:'loading', g:null, ended:false, at:0, timer:null}; livePoll(); }
 })();
 document.addEventListener('visibilitychange', ()=>{ if(VIEW==='live' && LV && document.visibilityState==='visible' && !LV.ended) livePoll(); });
+
+/* =================== KOUT (كوت) & BALOOT (بلوت) — two-team games ===================
+   Teams are "Us" / "Them" (لنا / لهم), names optional. Highest total wins (first to the target).
+   Kout: 4 or 6 players, same bids. A round = who bid + the bid + Made/Failed. Made → bidding team gets the bid's points;
+         failed → the other team gets the penalty. First to 51/71/101 wins; a Bawan made as the first bid wins at once.
+   Baloot: each round = both teams' points typed in, optional ×2/×3/×4, or Coffee (قهوة) which wins the game. First to 152.
+   Local only for now (no sync / history / live yet). */
+const KKEY='hasba-kout-v1', BKEY='hasba-baloot-v1', SIDES=['us','them'];
+const KBIDS=[{id:'malzoom',n:null,win:5,lose:5},{id:'bab',n:5,win:5,lose:10},{id:'sitta',n:6,win:6,lose:12},
+             {id:'sab',n:7,win:7,lose:14},{id:'thmn',n:8,win:8,lose:16},{id:'bawan',n:9,win:9,lose:18}];
+const KB=Object.fromEntries(KBIDS.map(b=>[b.id,b]));
+const other = s => s==='us' ? 'them' : 'us';
+const cleanSides = v => ({us:cleanName(v&&v.us), them:cleanName(v&&v.them)});
+function cleanKout(v){
+  if(!v||typeof v!=='object'||!Array.isArray(v.rounds)) return null;
+  const rounds=v.rounds.slice(0,500).filter(r=>r&&typeof r==='object'&&ID_RE.test(r.id)&&SIDES.includes(r.team)&&Object.hasOwn(KB,r.bid))
+    .map(r=>({id:r.id, team:r.team, bid:r.bid, made:r.made===true}));
+  return {gid:GID_RE.test(v.gid||'')?v.gid:undefined, ts:(Number.isFinite(v.ts)&&v.ts>0)?v.ts:0, sample:v.sample===true,
+    size:v.size===6?6:4, target:[51,71,101].includes(v.target)?v.target:51, names:cleanSides(v.names), rounds};
+}
+function cleanBaloot(v){
+  if(!v||typeof v!=='object'||!Array.isArray(v.rounds)) return null;
+  const rounds=v.rounds.slice(0,500).filter(r=>r&&typeof r==='object'&&ID_RE.test(r.id)).map(r=>({id:r.id,
+    us:intIn(r.us,0,999)??0, them:intIn(r.them,0,999)??0, mult:[1,2,3,4].includes(r.mult)?r.mult:1, coffee:SIDES.includes(r.coffee)?r.coffee:null}));
+  return {gid:GID_RE.test(v.gid||'')?v.gid:undefined, ts:(Number.isFinite(v.ts)&&v.ts>0)?v.ts:0, sample:v.sample===true, target:152, names:cleanSides(v.names), rounds};
+}
+const kSample = () => ({sample:true, size:4, target:51, names:{us:'',them:''}, rounds:[
+  {id:uid(),team:'us',bid:'sitta',made:true},{id:uid(),team:'them',bid:'bab',made:false},{id:uid(),team:'them',bid:'sab',made:true},{id:uid(),team:'us',bid:'malzoom',made:true}]});
+const bSample = () => ({sample:true, target:152, names:{us:'',them:''}, rounds:[
+  {id:uid(),us:16,them:10,mult:1,coffee:null},{id:uid(),us:4,them:22,mult:1,coffee:null},{id:uid(),us:26,them:0,mult:2,coffee:null}]});
+let KO = readStore(KKEY, cleanKout) || kSample();
+let BL = readStore(BKEY, cleanBaloot) || bSample();
+const kSave = () => { if(!GID_RE.test(KO.gid||'')) KO.gid=newGid(); KO.ts=Date.now(); try{ localStorage.setItem(KKEY, JSON.stringify(KO)); }catch(e){} };
+const bSave = () => { if(!GID_RE.test(BL.gid||'')) BL.gid=newGid(); BL.ts=Date.now(); try{ localStorage.setItem(BKEY, JSON.stringify(BL)); }catch(e){} };
+let KF={team:null,bid:null,editing:null}, BF={mult:1,coffee:null,editing:null,us:'',them:''};
+let KSET=null, BSET=null, kConfirm=null, bConfirm=null, tgErr='';
+const kUndo=[], bUndo=[];
+const sideName = (g,s) => g.names[s] || L(s==='us'?'tgUs':'tgThem');
+
+function kPts(r){ const b=KB[r.bid]; return r.made ? {[r.team]:b.win, [other(r.team)]:0} : {[r.team]:0, [other(r.team)]:b.lose}; }
+function bPts(r){ return r.coffee ? {us:0, them:0} : {us:r.us*r.mult, them:r.them*r.mult}; }
+// running totals + the round where the game was won (later rounds don't count)
+function tgResult(kind, g){
+  const tot={us:0,them:0}; let winner=null, at=-1;
+  g.rounds.forEach((r,i)=>{ if(winner) return;
+    if(kind==='baloot' && r.coffee){ winner=r.coffee; at=i; return; }
+    const p = kind==='kout' ? kPts(r) : bPts(r); tot.us+=p.us; tot.them+=p.them;
+    if(kind==='kout' && i===0 && r.bid==='bawan' && r.made){ winner=r.team; at=i; return; }
+    const tg=g.target;
+    if(tot.us>=tg || tot.them>=tg){ if(tot.us!==tot.them){ winner = tot.us>tot.them ? 'us' : 'them'; at=i; } }
+  });
+  return {tot, winner, at};
+}
+function tgStatus(kind, g){
+  if(g.sample) return L('exampleGame');
+  if(!g.rounds.length) return L('notStarted');
+  const res=tgResult(kind,g);
+  if(res.winner) return L('anyOver',{n:esc(sideName(g,res.winner))});
+  const lead = res.tot.us===res.tot.them ? null : (res.tot.us>res.tot.them?'us':'them');
+  return lead ? L('tgLeadStatus',{n:esc(sideName(g,lead)), a:Math.max(res.tot.us,res.tot.them), b:Math.min(res.tot.us,res.tot.them)}) : L('tgTied',{a:res.tot.us});
+}
+function tgBoard(kind, g, res){
+  const over=!!res.winner, n=g.rounds.length;
+  const lead = res.winner || (res.tot.us===res.tot.them ? null : (res.tot.us>res.tot.them?'us':'them'));
+  return `<div class="standings teams">${SIDES.map(s=>{ const isLead = n>0 && lead===s;
+    const left=Math.max(0, g.target-res.tot[s]);
+    return `<div class="pl ${isLead?'lead':''}"><div class="rk"><span class="nm" title="${esc(sideName(g,s))}">${esc(sideName(g,s))}</span>${isLead?`<span class="tag">${ico('crown','sm')}${L(over?'winner':'leading')}</span>`:''}</div>
+      <div class="tot">${fmtT(res.tot[s])}</div>
+      ${over?'':`<div class="dl"><span class="ahead">${L('tgToGo',{n:`<b class="num">${left}</b>`})}</span></div>`}</div>`; }).join('')}</div>`;
+}
+function tgHeader(kind, g, res){
+  document.getElementById('apptitle').textContent = L(kind==='kout'?'gKout':'gBaloot');
+  document.getElementById('subline').textContent = kind==='kout' ? L('koSub',{p:g.size, t:g.target}) : L('blSub',{t:g.target});
+  const n=g.rounds.length;
+  document.getElementById('progress').innerHTML = `<span class="val">${res.winner?L('gameOver'):`${L('round')} <span class="num">${n+1}</span>`}</span>`;
+}
+function tgFinal(kind, g, res){
+  return `<section class="final"><h3>${ico('trophy')}${L('wins',{n:esc(sideName(g,res.winner))})}</h3>
+    <div>${kind==='baloot' && g.rounds[res.at] && g.rounds[res.at].coffee ? L('blCoffeeWon') : L('tgFinal',{a:res.tot[res.winner], b:res.tot[other(res.winner)]})}</div>
+    <div class="chips"><button class="btn primary press" data-a="${kind==='kout'?'ko':'bl'}_new">${L('newGame')}</button></div></section>`;
+}
+function tgSetupHTML(kind){
+  const s = kind==='kout' ? KSET : BSET, p = kind==='kout' ? 'ko' : 'bl';
+  return `<section class="card"><h3>${L('newGame')}</h3>
+    ${kind==='kout'?`<div class="field"><span class="lab">${L('players')}</span><div class="seg" role="group">
+        ${[4,6].map(k=>`<button class="press" data-a="ko_ssize" data-v="${k}" aria-pressed="${s.size===k}">${L(k===4?'koBo4':'koBo6')}</button>`).join('')}</div></div>
+      <div class="field"><span class="lab">${L('tgTarget')}</span><div class="seg" role="group">
+        ${[51,71,101].map(k=>`<button class="press" data-a="ko_starget" data-v="${k}" aria-pressed="${s.target===k}"><span class="num">${k}</span></button>`).join('')}</div></div>`
+      :`<div class="hint">${L('blTargetHint')}</div>`}
+    <div class="field"><span class="lab">${L('tgTeamNames')}</span><div class="names">
+      ${SIDES.map(t=>`<input id="${p}-name-${t}" data-tgname="${t}" value="${esc(s.names[t])}" placeholder="${L(t==='us'?'tgUs':'tgThem')}" maxlength="18" autocomplete="off">`).join('')}</div>
+      <div class="hint">${L('tgNamesHint')}</div></div>
+    <div class="setup-actions"><span class="hint">${L('replaces')}</span>
+      <span class="chips"><button class="btn press" data-a="${p}_scancel">${L('cancel')}</button><button class="btn primary press" data-a="${p}_sstart">${L('startGame')}</button></span></div>
+  </section>`;
+}
+function tgRoundsHTML(kind, g, res){
+  const conf = kind==='kout' ? kConfirm : bConfirm, p = kind==='kout' ? 'ko' : 'bl', ed = kind==='kout' ? KF.editing : BF.editing;
+  const head=`<tr><th>#</th><th>${L(kind==='kout'?'koBid':'blRound')}</th><th>${esc(sideName(g,'us'))}</th><th>${esc(sideName(g,'them'))}</th><th></th></tr>`;
+  const body = g.rounds.length ? g.rounds.map((r,i)=>{
+    const pts = kind==='kout' ? kPts(r) : bPts(r), late = res.winner && i>res.at;
+    const what = kind==='kout' ? `${L('kb_'+r.bid)} <span class="${r.made?'ok':'bad'}">${L(r.made?'koMade':'koFailed')}</span><div class="bidby">${esc(sideName(g,r.team))}</div>`
+      : r.coffee ? `${L('blCoffee')} · ${esc(sideName(g,r.coffee))}` : (r.mult>1 ? `×${r.mult}` : '');
+    const del = conf===r.id
+      ? `<span class="confirm">${L('delQ')} <button class="rowbtn press" style="color:var(--red)" data-a="${p}_delyes" data-v="${r.id}">${L('yes')}</button><button class="rowbtn press" data-a="${p}_delno">${L('no')}</button></span>`
+      : `<button class="rowbtn press" data-a="${p}_del" data-v="${r.id}" aria-label="${L('deleteRound',{i:i+1})}">${ico('trash','sm')}</button>`;
+    return `<tr class="row-click ${ed===r.id?'editing':''} ${late?'late':''}" data-a="${p}_edit" data-v="${r.id}"><td class="num">${i+1}</td><td class="type-tag" style="white-space:normal">${what}</td>
+      <td class="c">${pts.us?fmt(pts.us):'·'}</td><td class="c">${pts.them?fmt(pts.them):'·'}</td><td>${del}</td></tr>`; }).join('')
+    : `<tr><td colspan="5" class="empty">${L('noRounds')}</td></tr>`;
+  const foot=`<tr><td></td><td>${L('total')}</td><td class="c">${fmtT(res.tot.us)}</td><td class="c">${fmtT(res.tot.them)}</td><td></td></tr>`;
+  return `<section><div class="sec-h"><h2>${L('rounds')}</h2><span class="hint">${L('tapEdit')}</span></div>
+    <div class="tbl-wrap"><table class="tgtbl"><colgroup><col style="width:30px"><col><col style="width:24%"><col style="width:24%"><col style="width:44px"></colgroup><thead>${head}</thead><tbody>${body}</tbody><tfoot>${foot}</tfoot></table></div></section>`;
+}
+function tgPage(kind, g, formHTML){
+  const res=tgResult(kind,g), p=kind==='kout'?'ko':'bl', U=kind==='kout'?kUndo:bUndo, set=kind==='kout'?KSET:BSET, ed=kind==='kout'?KF.editing:BF.editing;
+  tgHeader(kind,g,res);
+  let html='';
+  if(set) html+=tgSetupHTML(kind);
+  else {
+    if(g.sample) html+=`<div class="note">${L('tgSampleNote')}</div>`;
+    const lastU=U[U.length-1];
+    html+=`<section><div class="sec-h"><h2>${L('standings')}</h2><button data-a="${p}_undo" ${lastU?'':'disabled'} class="link press">${ico('undo')}${L('undo')}</button></div>${tgBoard(kind,g,res)}</section>`;
+    html += res.winner && !ed ? tgFinal(kind,g,res) : formHTML();
+    html += tgRoundsHTML(kind,g,res);
+  }
+  document.getElementById('app').innerHTML=html;
+  document.getElementById('sheet').innerHTML=sheetHTML();
+}
+function koFormHTML(){
+  const g=KO, b=KB[KF.bid], idx=KF.editing ? g.rounds.findIndex(r=>r.id===KF.editing)+1 : g.rounds.length+1;
+  const ready=!!(KF.team&&KF.bid);
+  const prev = ready ? L('koPreview',{m:`<b>${esc(sideName(g,KF.team))} +${b.win}</b>`, f:`<b>${esc(sideName(g,other(KF.team)))} +${b.lose}</b>`}) : L('koPick');
+  return `<section class="card" id="entry"><h3>${L(KF.editing?'editingRound':'roundN',{i:idx})}</h3>
+    <div class="field"><span class="lab">${L('koWhoBid')}</span><div class="seg" role="group">
+      ${SIDES.map(s=>`<button class="press" data-a="ko_team" data-v="${s}" aria-pressed="${KF.team===s}">${esc(sideName(g,s))}</button>`).join('')}</div></div>
+    <div class="field"><span class="lab">${L('koBid')}</span><div class="pgrid" style="grid-template-columns:repeat(3,1fr)">
+      ${KBIDS.map(x=>`<button class="chip press" data-a="ko_bid" data-v="${x.id}" aria-pressed="${KF.bid===x.id}">${L('kb_'+x.id)}${x.n?` <span class="num">${x.n}</span>`:''}<small><span class="num">+${x.win}</span> / <span class="num">${x.lose}</span></small></button>`).join('')}</div></div>
+    ${tgErr?`<div class="err-msg">${esc(tgErr)}</div>`:''}
+    <div class="hint">${prev}</div>
+    <div class="actions"><span class="btns">${KF.editing?`<button class="btn press" data-a="ko_cancel">${L('cancel')}</button>`:''}</span>
+      <span class="btns"><button class="btn press" data-a="ko_save" data-v="0" ${ready?'':'disabled'}>${L('koFailed')}</button>
+      <button class="btn primary press" data-a="ko_save" data-v="1" ${ready?'':'disabled'}>${ico('check')}${L('koMade')}</button></span></div>
+  </section>`;
+}
+function blFormHTML(){
+  const g=BL, idx=BF.editing ? g.rounds.findIndex(r=>r.id===BF.editing)+1 : g.rounds.length+1;
+  return `<section class="card" id="entry"><h3>${L(BF.editing?'editingRound':'roundN',{i:idx})}</h3>
+    ${BF.coffee?`<div class="note">${L('blCoffeeNote',{n:esc(sideName(g,BF.coffee))})}</div>`:`<div class="field"><span class="lab">${L('blPoints')}</span><div class="names">
+      ${SIDES.map(s=>`<label class="cards">${esc(sideName(g,s))} <input id="bl-pts-${s}" data-blpts="${s}" type="number" inputmode="numeric" min="0" max="999" step="1" value="${esc(BF[s])}" placeholder="0"></label>`).join('')}</div></div>
+    <div class="field"><span class="lab">${L('blDouble')}</span><div class="seg" role="group">
+      ${[1,2,3,4].map(m=>`<button class="press" data-a="bl_mult" data-v="${m}" aria-pressed="${BF.mult===m}">${m===1?L('blNoDouble'):`<span class="num">×${m}</span>`}</button>`).join('')}</div>
+      ${BF.mult>1?`<div class="hint">${L('blMultHint',{m:BF.mult})}</div>`:''}</div>`}
+    <div class="field"><span class="lab">${L('blCoffee')}</span><div class="seg" role="group">
+      ${SIDES.map(s=>`<button class="press" data-a="bl_coffee" data-v="${s}" aria-pressed="${BF.coffee===s}">${L('blCoffeeBy',{n:esc(sideName(g,s))})}</button>`).join('')}</div>
+      <div class="hint">${L('blCoffeeHint')}</div></div>
+    ${tgErr?`<div class="err-msg">${esc(tgErr)}</div>`:''}
+    <div class="actions"><span class="btns">${BF.editing?`<button class="btn press" data-a="bl_cancel">${L('cancel')}</button>`:''}</span>
+      <span class="btns"><button class="btn primary press" data-a="bl_save">${ico('check')}${L(BF.editing?'saveChanges':'saveRound')}</button></span></div>
+  </section>`;
+}
+const renderKout = () => tgPage('kout', KO, koFormHTML);
+const renderBaloot = () => tgPage('baloot', BL, blFormHTML);
+function tgSettingsHTML(kind){
+  const p=kind==='kout'?'ko':'bl';
+  return `<div class="set-sec"><h4>${L('game')}</h4>
+      <button class="btn primary press" data-a="${p}_new" style="justify-self:start">${L('newGame')}</button></div>
+    ${kind==='kout'?`<div class="set-sec"><h4>${L('koRef')}</h4><div class="ref-wrap"><table style="min-width:0"><thead><tr><th style="text-align:start">${L('koBid')}</th><th>${L('koMade')}</th><th>${L('koFailed')}</th></tr></thead><tbody>
+      ${KBIDS.map(b=>`<tr><td style="text-align:start"><b>${L('kb_'+b.id)}</b>${b.n?` <span class="hint">${L('koTricks',{n:b.n})}</span>`:''}</td><td class="num">+${b.win}</td><td class="num">+${b.lose} <span class="hint">${L('koToThem')}</span></td></tr>`).join('')}
+      </tbody></table></div><div class="hint">${L('koRefHint')}</div></div>`
+      :`<div class="set-sec"><h4>${L('blRef')}</h4><div class="hint">${L('blRefHint')}</div></div>`}`;
+}
+function tgAction(a, v){
+  tgErr='';
+  const K = a.startsWith('ko_'), g = K ? KO : BL, U = K ? kUndo : bUndo, save = K ? kSave : bSave;
+  const snapG = () => { U.push(JSON.stringify(g)); if(U.length>40) U.shift(); };
+  const act = a.slice(3);
+  if(act!=='del' && act!=='delyes') { if(K) kConfirm=null; else bConfirm=null; }
+  switch(act){
+    case 'new': showSettings=false; if(K) KSET={size:KO.size, target:KO.target, names:KO.sample?{us:'',them:''}:{...KO.names}}; else BSET={names:BL.sample?{us:'',them:''}:{...BL.names}}; break;
+    case 'ssize': KSET.size = v==='6'?6:4; break;
+    case 'starget': KSET.target = [51,71,101].includes(+v)?+v:51; break;
+    case 'scancel': if(K) KSET=null; else BSET=null; break;
+    case 'sstart': {
+      const st = K ? KSET : BSET;
+      SIDES.forEach(s=>{ const el=document.getElementById(`${K?'ko':'bl'}-name-${s}`); st.names[s]=cleanName(el?el.value:st.names[s]); });
+      if(st.names.us && st.names.us.toLowerCase()===st.names.them.toLowerCase()){ tgErr=L('errNames'); break; }
+      snapG();
+      if(K){ KO={size:KSET.size, target:KSET.target, names:{...KSET.names}, rounds:[]}; KSET=null; KF={team:null,bid:null,editing:null}; kSave(); }
+      else { BL={target:152, names:{...BSET.names}, rounds:[]}; BSET=null; BF={mult:1,coffee:null,editing:null,us:'',them:''}; bSave(); }
+      toast(L('tNew'),false); window.scrollTo(0,0); break; }
+    case 'team': KF.team = v==='them'?'them':'us'; break;
+    case 'bid': if(Object.hasOwn(KB,v)) KF.bid=v; break;
+    case 'save': if(K){
+      if(!KF.team||!KF.bid){ tgErr=L('koPick'); break; }
+      snapG(); const r={id:KF.editing||uid(), team:KF.team, bid:KF.bid, made:v==='1'};
+      const i = KF.editing ? KO.rounds.findIndex(x=>x.id===KF.editing) : -1;
+      if(i>=0) KO.rounds[i]=r; else KO.rounds.push(r);
+      toast(L(KF.editing?'tUpdated':'tSaved',{i:(i>=0?i:KO.rounds.length-1)+1}),false);
+      KF={team:null,bid:null,editing:null}; kSave();
+    } else {
+      let us=0, them=0;
+      if(!BF.coffee){
+        const rd = s => { const el=document.getElementById('bl-pts-'+s); const t=(el?el.value:BF[s]).trim(); return t==='' ? 0 : intIn(t,0,999); };
+        us=rd('us'); them=rd('them');
+        if(us===null||them===null){ tgErr=L('blErr'); break; }
+        if(us===0&&them===0){ tgErr=L('blErrZero'); break; }
+      }
+      snapG(); const r={id:BF.editing||uid(), us, them, mult:BF.coffee?1:BF.mult, coffee:BF.coffee};
+      const i = BF.editing ? BL.rounds.findIndex(x=>x.id===BF.editing) : -1;
+      if(i>=0) BL.rounds[i]=r; else BL.rounds.push(r);
+      toast(L(BF.editing?'tUpdated':'tSaved',{i:(i>=0?i:BL.rounds.length-1)+1}),false);
+      BF={mult:1,coffee:null,editing:null,us:'',them:''}; bSave();
+    } break;
+    case 'mult': BF.mult=[1,2,3,4].includes(+v)?+v:1; break;
+    case 'coffee': BF.coffee = BF.coffee===v ? null : (v==='them'?'them':'us'); break;
+    case 'edit': { const r=g.rounds.find(x=>x.id===v); if(!r) break;
+      if(K) KF={team:r.team,bid:r.bid,editing:r.id}; else BF={mult:r.mult,coffee:r.coffee,editing:r.id,us:String(r.us||''),them:String(r.them||'')};
+      requestAnimationFrame(()=>{ const e=document.getElementById('entry'); if(e) e.scrollIntoView({behavior:'smooth',block:'start'}); }); break; }
+    case 'cancel': if(K) KF={team:null,bid:null,editing:null}; else BF={mult:1,coffee:null,editing:null,us:'',them:''}; break;
+    case 'del': if(K) kConfirm=v; else bConfirm=v; break;
+    case 'delno': break;
+    case 'delyes': { const di=g.rounds.findIndex(r=>r.id===v)+1; snapG(); g.rounds=g.rounds.filter(r=>r.id!==v); if(K){ kConfirm=null; if(KF.editing===v) KF={team:null,bid:null,editing:null}; } else { bConfirm=null; if(BF.editing===v) BF={mult:1,coffee:null,editing:null,us:'',them:''}; }
+      save(); toast(L('tDeleted',{i:di}),false); break; }
+    case 'undo': { const s=U.pop(); if(!s) break;
+      if(K){ KO=cleanKout(JSON.parse(s))||KO; KF={team:null,bid:null,editing:null}; KSET=null; kSave(); }
+      else { BL=cleanBaloot(JSON.parse(s))||BL; BF={mult:1,coffee:null,editing:null,us:'',them:''}; BSET=null; bSave(); }
+      toast(L('undone',{l:L('tgLastChange')}),false); break; }
+    default: return;
+  }
+  render();
+}
+// keep typed Baloot points across re-renders (e.g. tapping ×2 after typing)
+document.addEventListener('input', ev=>{ const t=ev.target; if(t && t.dataset && t.dataset.blpts) BF[t.dataset.blpts]=t.value; if(t && t.dataset && t.dataset.tgname){ const st=VIEW==='kout'?KSET:BSET; if(st) st.names[t.dataset.tgname]=t.value; } });
 
 render();
 })();
