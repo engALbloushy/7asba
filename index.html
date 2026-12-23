@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-TJXyTeVrPmUub8uNSbVxe7bUeetAYjDz5AEZkdncUWA=' 'sha256-KtqX/dTFKmFgreZMXrrvEQiJc00NWi+lgOmhRPZuPjQ='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://qoqvdrognjlxbnlidono.supabase.co; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MPQkVatHDoInfxrG1w8UmRq87F9qQxcbeoY0qQtRClg=' 'sha256-KtqX/dTFKmFgreZMXrrvEQiJc00NWi+lgOmhRPZuPjQ='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self' https://qoqvdrognjlxbnlidono.supabase.co; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#8E1D24">
@@ -1276,6 +1276,33 @@ window.__back = () => {
   if(F.editing){ F=freshForm(); render(); return true; }
   return false;
 };
+/* =================== iPHONE APP (Capacitor) ===================
+   Only active inside the iPhone app (capacitor:// page). Uses the plugins the native shell ships:
+   Browser (sign-in in an in-app Safari sheet), App (com.handscore.app://auth link back), Share, Haptics.
+   On the web and on Android none of this runs. */
+const CAP = (window.Capacitor && typeof window.Capacitor.isNativePlatform==='function' && window.Capacitor.isNativePlatform()) ? window.Capacitor : null;
+const capPlugin = n => CAP && CAP.Plugins && CAP.Plugins[n] ? CAP.Plugins[n] : null;
+function nativeOpen(url){ const B=capPlugin('Browser'); if(B){ B.open({url, presentationStyle:'popover'}).catch(()=>{}); return true; } return false; }
+function nativeShare(url, title){ const S=capPlugin('Share'); if(S){ S.share({title, text:title, url, dialogTitle:title}).catch(()=>{}); return true; } return false; }
+function nativeTap(){ const H=capPlugin('Haptics'); if(H) H.impact({style:'LIGHT'}).catch(()=>{}); }
+if(CAP){
+  const A=capPlugin('App');
+  if(A) A.addListener('appUrlOpen', ev => {
+    let u=null; try{ u=new URL(String(ev&&ev.url||'')); }catch(e){ return; }
+    if(u.protocol!=='com.handscore.app:' || u.host!=='auth') return;
+    const B=capPlugin('Browser'); if(B) B.close().catch(()=>{});
+    const code=u.searchParams.get('code');
+    if(code) window.__authCallback(code); else window.__authFailed();
+  });
+  // external https links (privacy policy) open in the in-app Safari sheet instead of leaving the app
+  document.addEventListener('click', e => {
+    const a=e.target.closest && e.target.closest('a[href^="https://"]'); if(!a) return;
+    if(nativeOpen(a.href)) e.preventDefault();
+  }, true);
+  // a light tap on the main buttons (save round, start game, continue…)
+  document.addEventListener('click', e => { if(e.target.closest && e.target.closest('.btn.primary, [data-a=type]')) nativeTap(); }, true);
+}
+
 /* =================== ACCOUNT + SYNC (Supabase) ===================
    Optional Google sign-in. Games always save on the phone first; when signed in they are also
    uploaded and pulled back. Each game has a gid + ts (last change, ms). Newest change wins.
@@ -1283,7 +1310,7 @@ window.__back = () => {
    Everything read from the server goes through cleanHand / cleanTrix like local saves. */
 const SB_URL='https://qoqvdrognjlxbnlidono.supabase.co', SB_KEY='sb_publishable_k6KxOGGJuCbSSeSEt486ng_7A374j-q';
 const AKEY='hasba-auth-v1', VKEY='hasba-pkce-v1', ARKEY='hasba-archive-v1', DKEY='hasba-dirty-v1';
-const IS_APP = location.protocol==='file:';
+const IS_APP = location.protocol==='file:' || location.protocol==='capacitor:';   // Android or iPhone app
 const REDIRECT = IS_APP ? 'com.handscore.app://auth' : location.origin+location.pathname;
 const lsGet = k => { try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } };
 const lsSet = (k,v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
@@ -1336,7 +1363,8 @@ async function signIn(){
     const v = b64u(crypto.getRandomValues(new Uint8Array(32)));
     const c = b64u(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)));
     lsSet(VKEY,{v, t:Date.now(), view:VIEW});
-    location.assign(`${SB_URL}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(REDIRECT)}&code_challenge=${c}&code_challenge_method=s256`);
+    const url=`${SB_URL}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(REDIRECT)}&code_challenge=${c}&code_challenge_method=s256`;
+    if(!nativeOpen(url)) location.assign(url);   // iPhone: in-app Safari sheet; Android: Custom Tab via MainActivity; web: same tab
   }catch(e){ toast(L('aFail'),false); }
 }
 async function finishSignIn(code){
@@ -4054,7 +4082,8 @@ function liveStart(kind){
 function liveStop(kind, quiet){ const l=LIVES[kind]; if(!l) return; delete LIVES[kind]; saveLives(); liveEnd(l.code); if(!quiet) toast(L('lvStopped'),false); }
 function liveShare(kind){
   const l=liveOf(kind); if(!l) return; const url=liveUrl(l.code), title=L('lvShareTitle');
-  if(IS_APP){ location.href='hasbashare://share?u='+encodeURIComponent(url); return; }   // MainActivity opens Android's share menu
+  if(nativeShare(url,title)) return;                                                      // iPhone app share sheet
+  if(location.protocol==='file:'){ location.href='hasbashare://share?u='+encodeURIComponent(url); return; }   // MainActivity opens Android's share menu
   if(navigator.share){ navigator.share({title, text:title, url}).catch(()=>{}); return; }
   if(navigator.clipboard) navigator.clipboard.writeText(url).then(()=>toast(L('lvCopied'),false),()=>{});
 }
